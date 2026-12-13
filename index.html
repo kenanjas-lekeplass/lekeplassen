@@ -242,6 +242,7 @@ canvas{-webkit-transition:opacity .6s;transition:opacity .6s}
 .dkutab.on{background:#ffd23d}
 .dkuhead.lock span,.dkutab.lock svg{opacity:.35}
 .dkmode span{margin:0}
+.dkopt.rd{box-shadow:0 0 0 7px #ffd23d;background:#fff8d6}
 .dkrug{position:absolute;border-radius:50%;background:#fdf1e4}
 .dkface{position:absolute}
 .dkit.lock span{opacity:.35}
@@ -272,7 +273,7 @@ canvas{-webkit-transition:opacity .6s;transition:opacity .6s}
 <body>
 <div id="home" class="screen on">
   <div class="hero">🌈 Lekeplassen</div>
-  <div style="position:absolute;right:10px;bottom:6px;font-size:12px;color:#c9bfa9">v14</div>
+  <div style="position:absolute;right:10px;bottom:6px;font-size:12px;color:#c9bfa9">v15</div>
   <div class="tiles wrap" id="tiles"></div>
 </div>
 <div id="fx"></div>
@@ -3363,7 +3364,7 @@ var EMO_COLS = 11, EMO_ROWS = 11, EMO_LIST = ['\u23f0', '\u2601\ufe0f', '\u2614'
     var out = ['Sophie'], k, i;
     for (k in DK_SAY) { if (DK_SAY.hasOwnProperty(k)) { out.push(DK_SAY[k]); } }
     for (k in DK_FEEL) { if (DK_FEEL.hasOwnProperty(k)) { out.push(DK_FEEL[k]); out.push('Ja, Sophie er ' + DK_FEEL[k].toLowerCase() + '.'); } }
-    for (k in DK_HELP) { if (DK_HELP.hasOwnProperty(k) && DK_HELP[k][2]) { out.push(DK_HELP[k][2]); } }
+    for (k in DK_HELP) { if (DK_HELP.hasOwnProperty(k)) { out.push(DK_HELP[k][1]); if (DK_HELP[k][2]) { out.push(DK_HELP[k][2]); } } }
     for (i = 0; i < DK_SCEN.length; i++) { out.push(DK_SCEN[i][1]); }
     return out;
   };
@@ -3474,7 +3475,8 @@ var EMO_COLS = 11, EMO_ROWS = 11, EMO_LIST = ['\u23f0', '\u2601\ufe0f', '\u2614'
     var mode = 'hjelp', mood = 'glad', faceO = null, scene = '', tab = 'antrekk';
     var M = null, order = null, stopAct = null, timers = [], blinkT = null, tuneT = null, dirt = null, teddy = false;
     function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
-    function clearTimers() { for (var i = 0; i < timers.length; i++) { clearTimeout(timers[i]); } timers = []; }
+    var easy = false, askGen = 0;
+    function clearTimers() { askGen++; for (var i = 0; i < timers.length; i++) { clearTimeout(timers[i]); } timers = []; }
 
     /* ----- Sophie: bildet av antrekket, med ansiktsuttrykket tegnet oppå ----- */
     var figImg = document.createElement('img'), faceEl = el('div', 'dkface'), ready = false, faceSig = '', iw = 0, ih = 0, ix = 0, iy = 0;
@@ -3621,18 +3623,19 @@ var EMO_COLS = 11, EMO_ROWS = 11, EMO_LIST = ['\u23f0', '\u2601\ufe0f', '\u2614'
       return c;
     }
     // viser et spørsmål med svarknapper. Feil svar: knappen slås av, alle knappene hviler litt, og hjertet for dette steget er tapt.
-    function ask(qText, opts, onRight) {
+    // I den enkle utgaven (4–6 år) leses spørsmålet og hvert svar høyt, og knappene åpnes først når alt er lest.
+    function ask(qText, opts, onRight, lead) {
       showPanel(pHelp); pHelp.innerHTML = '';
       var top = card(); pHelp.appendChild(top);
       var q = el('div', 'dkask', qText); pHelp.appendChild(q);
       var bx = el('div', 'dkopts'); pHelp.appendChild(bx);
       var hint = el('div', 'dkhint', ''); pHelp.appendChild(hint);
-      var avail = H - 250, bh = Math.max(64, Math.min(104, Math.floor(avail / opts.length) - 14)), locked = false, done = false;
+      var avail = H - 250, bh = Math.max(64, Math.min(easy ? 150 : 104, Math.floor(avail / opts.length) - 14)), locked = false, done = false, btns = [];
       for (var i = 0; i < opts.length; i++) {
         (function (o) {
           var b = el('div', 'dkopt', '<span class="dkoi" style="width:' + (bh - 16) + 'px;height:' + (bh - 16) + 'px;font-size:' + Math.round(bh * 0.52) + 'px;line-height:' + (bh - 16) + 'px">' + o.icon(bh - 16) + '</span><span class="dkot">' + o.label + '</span>');
           b.style.height = bh + 'px'; b.style.fontSize = Math.max(22, Math.min(32, Math.round(bh * 0.34))) + 'px';
-          bx.appendChild(b);
+          bx.appendChild(b); btns.push(b);
           onTap(b, function () {
             if (locked || done || b.className.indexOf('no') > -1) { return; }
             if (o.ok) {
@@ -3648,6 +3651,24 @@ var EMO_COLS = 11, EMO_ROWS = 11, EMO_LIST = ['\u23f0', '\u2601\ufe0f', '\u2614'
           }, true);
         })(opts[i]);
       }
+      if (!easy) { say(lead); return; }
+      locked = true;
+      var my = ++askGen, seq = [{ t: lead, b: null }], k;
+      for (k = 0; k < opts.length; k++) { seq.push({ t: opts[k].label, b: btns[k] }); }
+      (function step(i) {
+        if (my !== askGen) { return; }
+        if (i >= seq.length) { locked = false; return; }
+        if (seq[i].b) { seq[i].b.className = 'dkopt rd'; }
+        say(seq[i].t);
+        (function wait(n) {
+          later(function () {
+            if (my !== askGen) { return; }
+            if (speaking && n < 150) { wait(n + 1); return; }
+            if (seq[i].b) { seq[i].b.className = 'dkopt'; }
+            step(i + 1);
+          }, n ? 120 : 500);
+        })(0);
+      })(0);
     }
     function startMission() {
       stopAll();
@@ -3656,27 +3677,25 @@ var EMO_COLS = 11, EMO_ROWS = 11, EMO_LIST = ['\u23f0', '\u2601\ufe0f', '\u2614'
       mode = 'hjelp'; scene = ''; faceO = null; mood = M.sc[0]; modes();
       var f = M.sc[0], pool = [], k, opts = [];
       for (k in DK_FEEL) { if (DK_FEEL.hasOwnProperty(k) && k !== f) { pool.push(k); } }
-      shuffle(pool); pool = pool.slice(0, 3); pool.push(f); shuffle(pool);
+      shuffle(pool); pool = pool.slice(0, easy ? 2 : 3); pool.push(f); shuffle(pool);
       for (k = 0; k < pool.length; k++) {
         (function (m) { opts.push({ ok: m === f, label: DK_FEEL[m], hint: DK_SAY.feil1, icon: function (px) { return miniFace(m, px); } }); })(pool[k]);
       }
       ask(DK_SAY.q1, opts, function () {
         say('Ja, Sophie er ' + DK_FEEL[f].toLowerCase() + '.');
         later(askHelp, 1900);
-      });
+      }, [M.sc[1], DK_SAY.q1]);
       render();
-      say([M.sc[1], DK_SAY.q1]);
     }
     function askHelp() {
       M.step = 2;
-      var ids = shuffle([M.sc[2], M.sc[3], M.sc[4]]), opts = [];
+      var ids = shuffle(easy ? [M.sc[2], M.sc[3]] : [M.sc[2], M.sc[3], M.sc[4]]), opts = [];
       for (var i = 0; i < ids.length; i++) {
         (function (id, idx) {
           opts.push({ ok: idx === 2, label: DK_HELP[id][1], hint: idx === 3 ? DK_SAY.verre : DK_SAY.passer, icon: function () { return DK_HELP[id][0]; } });
         })(ids[i], M.sc.indexOf(ids[i]));
       }
-      ask(DK_SAY.q2, opts, function () { later(function () { startAct(M.sc[2]); }, 1100); });
-      say(DK_SAY.q2);
+      ask(DK_SAY.q2, opts, function () { later(function () { startAct(M.sc[2]); }, 1100); }, [DK_SAY.q2]);
     }
     function actHead(id) {
       showPanel(pAct); pAct.innerHTML = '';
@@ -3723,7 +3742,7 @@ var EMO_COLS = 11, EMO_ROWS = 11, EMO_LIST = ['\u23f0', '\u2601\ufe0f', '\u2614'
       var lab = el('div', 'dkholdt', ''); wrap.appendChild(ball); bx.appendChild(wrap); bx.appendChild(lab);
       var n = breaths || 1, T = breaths ? 3.6 : 4, count = 0, v = 0, down = false, phase = 'in', fin = false, txt = '';
       function label(t) { if (t !== txt) { txt = t; lab.innerHTML = t; } }
-      function set(d) { if (d === down) { return; } down = d; if (!breaths) { face(d ? { eyes: 'happy', mouth: 'glad' } : null); } else { face(d && phase === 'in' ? { mouth: 'open' } : null); } }
+      function set(d) { if (d === down) { return; } down = d; if (!breaths) { face(d ? { eyes: 'happy', mouth: 'glad' } : null); } else { face(d && phase === 'in' ? { mouth: 'open' } : null); if (d && phase === 'in') { say(DK_SAY.inn); } } }
       pointer(wrap, function (x, y, ph) { if (ph === 'start') { set(true); } if (ph === 'end') { set(false); } });
       label(breaths ? DK_SAY.inn + ' · 1 av ' + n : 'Hold …');
       stopAct = loop(function (dt) {
@@ -3732,7 +3751,7 @@ var EMO_COLS = 11, EMO_ROWS = 11, EMO_LIST = ['\u23f0', '\u2601\ufe0f', '\u2614'
           v = down ? Math.min(1, v + dt / T) : Math.max(0, v - dt / 1.2);
           if (v >= 1) {
             if (!breaths) { fin = true; var hp = toPx(160, 0); burstAt(stage, hp.x, hp.y + 40, '❤️'); sfx.good(); later(done, 900); return; }
-            phase = 'out'; tone(660, 0.3, 'sine', 0, 0.12); label(DK_SAY.ut);
+            phase = 'out'; tone(660, 0.3, 'sine', 0, 0.12); label(DK_SAY.ut); say(DK_SAY.ut);
           }
         } else if (!down) {
           v = Math.max(0, v - dt / T);
@@ -4060,7 +4079,7 @@ var EMO_COLS = 11, EMO_ROWS = 11, EMO_LIST = ['\u23f0', '\u2601\ufe0f', '\u2614'
       }, 3200 + rnd(2000));
     }
     window.addEventListener('resize', function () { if (current === 'dukke') { layout(); render(); if (mode === 'skap' && ready) { ward(); } if (mode === 'venn' && ready) { uni(); } } }, false);
-    starters.dukke = function () { layout(); hearts(); modes(); bgEl.setAttribute('data-bg', ''); ready = true; startMission(); blink(); };
+    starters.dukke = function () { easy = currentGroup === GROUPS[1]; layout(); hearts(); modes(); bgEl.setAttribute('data-bg', ''); ready = true; startMission(); blink(); };
     stoppers.dukke = function () { stopAll(); clearTimeout(blinkT); };
   })();
 
