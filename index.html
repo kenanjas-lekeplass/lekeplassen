@@ -273,7 +273,7 @@ canvas{-webkit-transition:opacity .6s;transition:opacity .6s}
 <body>
 <div id="home" class="screen on">
   <div class="hero">🌈 Lekeplassen</div>
-  <div style="position:absolute;right:10px;bottom:6px;font-size:12px;color:#c9bfa9">v15</div>
+  <div style="position:absolute;right:10px;bottom:6px;font-size:12px;color:#c9bfa9">v16</div>
   <div class="tiles wrap" id="tiles"></div>
 </div>
 <div id="fx"></div>
@@ -495,7 +495,7 @@ var EMO_COLS = 11, EMO_ROWS = 11, EMO_LIST = ['\u23f0', '\u2601\ufe0f', '\u2614'
     }
     if (clipBuf[id]) { play(clipBuf[id]); return; }
     var x = new XMLHttpRequest();
-    try { x.open('GET', 'lyd/' + id + '.mp3', true); x.responseType = 'arraybuffer'; } catch (e) { fail('xhr threw'); return; }
+    try { x.open('GET', 'lyd/' + id + '.mp3?u=2', true); x.responseType = 'arraybuffer'; } catch (e) { fail('xhr threw'); return; }
     x.onload = function () {
       if ((x.status !== 200 && x.status !== 0) || !x.response) { waFail[id] = 1; fail('http ' + x.status); return; }
       try {
@@ -538,7 +538,7 @@ var EMO_COLS = 11, EMO_ROWS = 11, EMO_LIST = ['\u23f0', '\u2601\ufe0f', '\u2614'
       };
       vTimer = setTimeout(function () { if (!done && my === gen) { dbg('timeout ' + id); fin(); } }, 7000);
       try {
-        a.src = 'lyd/' + id + '.mp3';
+        a.src = 'lyd/' + id + '.mp3?u=2';
         dbg('play ' + id + ' "' + t.slice(0, 18) + '"');
         var pr = a.play();
         if (pr && pr['catch']) { pr['catch'](function (e) { if (!done && my === gen && String(e).indexOf('Abort') === -1) { done = true; viaWebAudio('rejected ' + e); } }); }
