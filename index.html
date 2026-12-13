@@ -200,6 +200,12 @@ canvas{-webkit-transition:opacity .6s;transition:opacity .6s}
 .dkhint{margin:8px 24px;font-size:24px;font-weight:700;color:#8a6d3b;min-height:30px;text-align:center}
 .dkwon{text-align:center;font-size:90px;margin:10px 0}
 .dknew{text-align:center;margin:6px 0}
+.dkutip{position:absolute;left:8px;right:8px;top:8px;padding:7px 10px;border-radius:16px;background:rgba(255,255,255,.92);font-weight:800;font-size:20px;line-height:1.15;color:#3a3350;text-align:center;pointer-events:none}
+.dkuhand{position:absolute;left:50%;top:52%;margin-left:-.5em;line-height:1;pointer-events:none;-webkit-animation:dkuhand 1.1s ease-in-out infinite alternate;animation:dkuhand 1.1s ease-in-out infinite alternate}
+@-webkit-keyframes dkuhand{from{-webkit-transform:translate(-90%,0)}to{-webkit-transform:translate(90%,0)}}
+@keyframes dkuhand{from{transform:translate(-90%,0)}to{transform:translate(90%,0)}}
+.dknewit{display:inline-block;vertical-align:top;margin:0 10px;max-width:230px}
+.dknewn{font-weight:800;font-size:22px;color:#3a3350;margin-top:8px;line-height:1.15}
 .dkrow{text-align:center;margin-top:18px}
 .dkbtn{display:inline-block;margin:8px;padding:0 30px;height:88px;line-height:88px;border-radius:34px;background:#3cc76b;color:#fff;font-size:34px;font-weight:800;box-shadow:0 7px 0 rgba(0,0,0,.15)}
 .dkbtn.alt{background:#ff7fc8}
@@ -273,7 +279,7 @@ canvas{-webkit-transition:opacity .6s;transition:opacity .6s}
 <body>
 <div id="home" class="screen on">
   <div class="hero">🌈 Lekeplassen</div>
-  <div style="position:absolute;right:10px;bottom:6px;font-size:12px;color:#c9bfa9">v16</div>
+  <div style="position:absolute;right:10px;bottom:6px;font-size:12px;color:#c9bfa9">v17</div>
   <div class="tiles wrap" id="tiles"></div>
 </div>
 <div id="fx"></div>
@@ -3355,13 +3361,17 @@ var EMO_COLS = 11, EMO_ROWS = 11, EMO_LIST = ['\u23f0', '\u2601\ufe0f', '\u2614'
   var DK_SAY = {
     q1: 'Hvordan har Sophie det?', q2: 'Hva kan hjelpe Sophie?', feil1: 'Se godt på ansiktet. Tenk deg om.',
     verre: 'Det gjør det bare verre. Tenk deg om.', passer: 'Det er ikke det Sophie trenger nå.',
-    bedre: 'Nå har Sophie det bedre!', nytt: 'Du har fått noe nytt i klesskapet!', tenk: 'Tenk deg om før du velger, så får du hjerter.',
+    bedre: 'Nå har Sophie det bedre!', nytt: 'Du har fått noe nytt i klesskapet!', fikk: 'Du har fått noe nytt! Trykk på bildet for å prøve.', uborste: 'Dra fingeren fram og tilbake for å børste.', uupledd: 'Velg et pledd.', uusloyfe: 'Velg en sløyfe til halen.', uupynt: 'Velg pynt til manen.', tenk: 'Tenk deg om før du velger, så får du hjerter.',
     inn: 'Pust inn', ut: 'Slipp, og pust rolig ut', skap: 'Velg klær til Sophie!', fin: 'Så fin du er!', natt: 'God natt!', morgen: 'God morgen!',
     dusj: 'Nå kan du skylle med dusjen.', las: 'Hjelp Sophie, så får du flere hjerter.',
     venn: 'Her er vennene til Sophie. Børst manen, og pynt dem!', myk: 'Så myk og fin!', lumi: 'Lumi', tindra: 'Tindra'
   };
+  // navnet på det som låses opp, så barnet får vite hva det er
+  var DK_NAME = { 'venn:tindra': 'Enhjørningen Tindra', 'antrekk:aktivitet': 'Lekeklær', 'sted:strand': 'Stranda', 'sted:slott': 'Slottet',
+    upledd: 'Et nytt pledd til enhjørningen', usloyfe: 'En ny sløyfe til enhjørningen', upynt: 'Ny pynt til enhjørningen' };
   window.__dukkePhrases = function () {
     var out = ['Sophie'], k, i;
+    for (k in DK_NAME) { if (DK_NAME.hasOwnProperty(k)) { out.push(DK_NAME[k]); } }
     for (k in DK_SAY) { if (DK_SAY.hasOwnProperty(k)) { out.push(DK_SAY[k]); } }
     for (k in DK_FEEL) { if (DK_FEEL.hasOwnProperty(k)) { out.push(DK_FEEL[k]); out.push('Ja, Sophie er ' + DK_FEEL[k].toLowerCase() + '.'); } }
     for (k in DK_HELP) { if (DK_HELP.hasOwnProperty(k)) { out.push(DK_HELP[k][1]); if (DK_HELP[k][2]) { out.push(DK_HELP[k][2]); } } }
@@ -3454,8 +3464,8 @@ var EMO_COLS = 11, EMO_ROWS = 11, EMO_LIST = ['\u23f0', '\u2601\ufe0f', '\u2614'
     };
     var UKEYS = ['upledd', 'usloyfe', 'upynt'];
     // rekkefølgen ting låses opp i. De tre første koster ett hjerte hver, resten to.
-    var LOCKS = ['venn:tindra', 'antrekk:skole', 'upledd:#9ee0c5', 'sted:park', 'usloyfe:#a45cff', 'antrekk:regn', 'upynt:stjerne', 'upledd:#ff9ecb', 'sted:strand',
-      'usloyfe:#3d8bff', 'antrekk:aktivitet', 'upynt:hjerte', 'upledd:#ffd86b', 'sted:slott', 'usloyfe:#ffd23d', 'upynt:krone', 'upledd:#8fc9ff'];
+    var LOCKS = ['venn:tindra', 'upledd:#9ee0c5', 'usloyfe:#a45cff', 'sted:strand', 'upynt:stjerne', 'antrekk:aktivitet', 'upledd:#ff9ecb', 'usloyfe:#3d8bff',
+      'sted:slott', 'upynt:hjerte', 'upledd:#ffd86b', 'usloyfe:#ffd23d', 'upynt:krone', 'upledd:#8fc9ff'];
     function need(key) { var i = LOCKS.indexOf(key); return i < 0 ? 0 : (i < 3 ? i + 1 : 3 + (i - 2) * 2); }
     function open(key) { return S.hearts >= need(key); }
 
@@ -3718,9 +3728,25 @@ var EMO_COLS = 11, EMO_ROWS = 11, EMO_LIST = ['\u23f0', '\u2601\ufe0f', '\u2614'
       pHelp.appendChild(el('div', 'dkwon', h));
       var line = [DK_SAY.bedre];
       if (news.length) {
-        var nb = el('div', 'dknew', '');
-        for (i = 0; i < news.length; i++) { var t = el('div', 'dkit', thumbOf(news[i], 98)); t.style.position = 'static'; t.style.display = 'inline-block'; t.style.width = t.style.height = '110px'; t.style.padding = '6px'; t.style.margin = '0 8px'; nb.appendChild(t); }
-        pHelp.appendChild(nb); pHelp.appendChild(el('div', 'dkhint', DK_SAY.nytt)); line.push(DK_SAY.nytt);
+        var nb = el('div', 'dknew', ''), big = Math.max(120, Math.min(190, Math.floor((H - 330) / 1) - 40));
+        line.push(DK_SAY.fikk);
+        for (i = 0; i < news.length; i++) {
+          (function (key) {
+            var g = key.split(':')[0], nm = DK_NAME[key] || DK_NAME[g] || '';
+            var w = el('div', 'dknewit', ''), t = el('div', 'dkit', thumbOf(key, big - 14));
+            t.style.position = 'static'; t.style.width = t.style.height = big + 'px'; t.style.padding = '6px'; t.style.margin = '0 auto';
+            w.appendChild(t); w.appendChild(el('div', 'dknewn', nm)); nb.appendChild(w);
+            line.push(nm);
+            // et trykk på bildet tar den i bruk og viser hvor den ligger
+            onTap(w, function () {
+              sfx.pop();
+              if (g === 'antrekk' || g === 'sted') { wear(key); tab = g; setMode('skap'); return; }
+              if (g === 'venn') { S.venn = key.split(':')[1]; } else { S.uni[S.venn][g] = key.split(':')[1]; utab = g; }
+              save(); setMode('venn');
+            }, true);
+          })(news[i]);
+        }
+        pHelp.appendChild(nb); pHelp.appendChild(el('div', 'dkhint', DK_SAY.fikk));
       } else if (gain === 0) { pHelp.appendChild(el('div', 'dkhint', DK_SAY.tenk)); line.push(DK_SAY.tenk); }
       render();
       if (gain) { sfx.good(); party(); }
@@ -3991,7 +4017,7 @@ var EMO_COLS = 11, EMO_ROWS = 11, EMO_LIST = ['\u23f0', '\u2601\ufe0f', '\u2614'
       compEl.style.width = w + 'px'; compEl.style.height = h + 'px'; compEl.style.right = '8px'; compEl.style.bottom = (mode === 'skap' ? 88 : 10) + 'px';
       if (compEl.getAttribute('data-v') !== S.venn + w) { compEl.setAttribute('data-v', S.venn + w); compEl.innerHTML = '<img src="enhjorning/' + S.venn + '-foran.png" width="' + w + '" height="' + h + '" style="display:block"><div class="dkufade"></div>'; }
     }
-    var utab = 'borste', ucard = null, ubrush = 0, ulast = null, uspark = 0, ubar = null;
+    var ubrushed = false, utab = 'borste', ucard = null, ubrush = 0, ulast = null, uspark = 0, ubar = null;
     function uni() {
       showPanel(pUni); pUni.innerHTML = '';
       var names = ['lumi', 'tindra'], top = el('div', 'dkurow'), i, hs = Math.max(64, Math.min(92, Math.round(H * 0.13)));
@@ -4017,8 +4043,13 @@ var EMO_COLS = 11, EMO_ROWS = 11, EMO_LIST = ['\u23f0', '\u2601\ufe0f', '\u2614'
         else { sz = Math.round(cw * (UKEYS[k] === 'usloyfe' ? 0.15 : 0.13)); o += '<div style="position:absolute;left:' + ps[0] + '%;top:' + ps[1] + '%;margin:-' + (sz / 2) + 'px 0 0 -' + (sz / 2) + 'px">' + svg(udeco(UKEYS[k], v), [0, 0, 100, 100], sz, sz) + '</div>'; }
       }
       ucard.innerHTML = o; pUni.appendChild(ucard);
+      // forklaring øverst på kortet, og en hånd som viser børstebevegelsen til barnet har prøvd selv
+      ucard.appendChild(el('div', 'dkutip', DK_SAY['u' + utab]));
+      var hand = null;
+      if (utab === 'borste' && !ubrushed) { hand = el('div', 'dkuhand', '👆'); hand.style.fontSize = Math.round(cw * 0.2) + 'px'; ucard.appendChild(hand); }
       pointer(ucard, function (x, y, ph) {
         if (utab !== 'borste') { return; }
+        if (hand) { ubrushed = true; hand.style.display = 'none'; hand = null; }
         if (ph === 'start' || !ulast) { ulast = [x, y]; return; }
         if (ph === 'end') { ulast = null; return; }
         ubrush += (Math.abs(x - ulast[0]) + Math.abs(y - ulast[1])) / (cw * 7); ulast = [x, y];
@@ -4032,7 +4063,7 @@ var EMO_COLS = 11, EMO_ROWS = 11, EMO_LIST = ['\u23f0', '\u2601\ufe0f', '\u2614'
           var ic = t === 'borste' ? svg(R(18, 40, 64, 26, '#ff9ecb', 12, '#e06aa6') + R(34, 62, 10, 26, '#e06aa6', 5) + LN('M26 40 L26 22 M38 40 L38 18 M50 40 L50 16 M62 40 L62 18 M74 40 L74 22', '#b07a45', 6), [0, 0, 100, 100], ts - 16, ts - 16) : svg(udeco(t, S.uni[S.venn][t] || UOPT[t][0]), [0, 0, 100, 100], ts - 16, ts - 16);
           var b = el('div', 'dkutab' + (t === utab ? ' on' : ''), ic); b.style.width = b.style.height = ts + 'px';
           tabs.appendChild(b);
-          onTap(b, function () { sfx.tap(); utab = t; uni(); }, true);
+          onTap(b, function () { sfx.tap(); utab = t; uni(); say(DK_SAY['u' + t]); }, true);
         })(tl[i]);
       }
       pUni.appendChild(tabs);
@@ -4065,7 +4096,7 @@ var EMO_COLS = 11, EMO_ROWS = 11, EMO_LIST = ['\u23f0', '\u2601\ufe0f', '\u2614'
       if (!ready) { return; }
       if (m === 'hjelp') { startMission(); return; }
       stopAll(); scene = ''; mood = 'glad'; faceO = null;
-      if (m === 'venn') { mode = 'venn'; modes(); uni(); say(DK_SAY.venn); return; }
+      if (m === 'venn') { mode = 'venn'; modes(); uni(); say(utab === 'borste' ? [DK_SAY.venn, DK_SAY.uborste] : DK_SAY['u' + utab]); return; }
       mode = 'skap'; modes(); ward(); say(DK_SAY.skap);
     }
     onTap(mHelp, function () { if (mode === 'hjelp') { return; } sfx.tap(); setMode('hjelp'); }, true);
