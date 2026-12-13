@@ -175,12 +175,101 @@ canvas{-webkit-transition:opacity .6s;transition:opacity .6s}
 .qo{margin:14px;border-radius:40px;background:#fff;text-align:center;font-weight:800;overflow:hidden;box-shadow:0 9px 0 rgba(0,0,0,.14);display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center}
 .qo.ok{box-shadow:0 0 0 8px #3cc76b}
 .qgrp{padding:8px;line-height:1.1}
+
+/* Dukken min */
+.dkstage{position:absolute;left:0;top:0;bottom:0;overflow:hidden;border-radius:0 44px 0 0}
+.dkbg{position:absolute;left:0;top:0;width:100%;height:100%}
+.dkdoll{position:absolute;-webkit-transform-origin:50% 92%;transform-origin:50% 92%}
+.dknight{position:absolute;left:0;top:0;right:0;bottom:0;background:rgba(22,20,70,.6);opacity:0;pointer-events:none;-webkit-transition:opacity 1s;transition:opacity 1s}
+.dknight.on{opacity:1}
+.dkfx{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none}
+.dkpanel{position:absolute;top:0;right:0;bottom:0}
+.dkround{position:absolute;bottom:14px;width:64px;height:64px;border-radius:32px;background:#fff;font-size:34px;line-height:64px;text-align:center;box-shadow:0 5px 0 rgba(0,0,0,.14)}
+.dkround.l{left:14px}.dkround.r{right:14px}
+.dkhearts{font-size:34px;font-weight:800;margin-right:8px;vertical-align:middle}
+.dkmode{display:inline-block;width:72px;height:72px;border-radius:36px;background:#fff;font-size:40px;line-height:72px;text-align:center;margin-left:12px;box-shadow:0 5px 0 rgba(0,0,0,.12);vertical-align:middle}
+.dkmode.on{background:#ffd23d}
+.dkcard{margin:14px 20px 0 20px;padding:16px 22px;background:#fff;border-radius:30px;box-shadow:0 6px 0 rgba(0,0,0,.1);font-size:28px;font-weight:700;line-height:1.25}
+.dkask{margin:14px 24px 6px 24px;font-size:32px;font-weight:800;color:#ff6b6b;line-height:1.2}
+.dkopts{margin:0 20px}
+.dkopts.wait .dkopt{opacity:.45}
+.dkopt{margin:12px 0;padding:8px 14px;border-radius:28px;background:#fff;box-shadow:0 6px 0 rgba(0,0,0,.13);font-weight:800;overflow:hidden;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center}
+.dkopt.ok{box-shadow:0 0 0 7px #3cc76b}
+.dkopts .dkopt.no{opacity:.28;box-shadow:none}
+.dkoi{display:block;-webkit-flex-shrink:0;flex-shrink:0;text-align:center;margin-right:16px}
+.dkhint{margin:8px 24px;font-size:24px;font-weight:700;color:#8a6d3b;min-height:30px;text-align:center}
+.dkwon{text-align:center;font-size:90px;margin:10px 0}
+.dknew{text-align:center;margin:6px 0}
+.dkrow{text-align:center;margin-top:18px}
+.dkbtn{display:inline-block;margin:8px;padding:0 30px;height:88px;line-height:88px;border-radius:34px;background:#3cc76b;color:#fff;font-size:34px;font-weight:800;box-shadow:0 7px 0 rgba(0,0,0,.15)}
+.dkbtn.alt{background:#ff7fc8}
+.dkact{text-align:center;padding-top:16px}
+.dkholdw{margin:10px auto;position:relative}
+.dkball{position:absolute;left:0;top:0;right:0;bottom:0;border-radius:50%;background:#7fd6ff;box-shadow:inset 0 -14px 0 rgba(0,0,0,.08);text-align:center}
+.dkball.heart{background:#ffd0e8}
+.dkholdt{font-size:30px;font-weight:800;margin-top:12px}
+.dknums{margin:10px auto;text-align:center}
+.dknum{display:inline-block;margin:7px;border-radius:24px;background:#fff;font-weight:800;box-shadow:0 5px 0 rgba(0,0,0,.12);color:#c9c9d6}
+.dknum.lit{background:#ffd23d;color:#3b3b4f}
+.dknum.done{background:#3cc76b;color:#fff}
+.dkfood{position:absolute;text-align:center;z-index:20}
+.dktile{display:inline-block;margin:10px;border-radius:30px;background:#fff;box-shadow:0 7px 0 rgba(0,0,0,.13);text-align:center;vertical-align:top;overflow:hidden}
+.dktile svg{margin:15% auto 0 auto}
+.dktile.on{box-shadow:0 0 0 7px #3cc76b}
+.dkbar{margin:22px auto 0 auto;width:70%;height:26px;border-radius:13px;background:#fff;overflow:hidden;box-shadow:inset 0 0 0 3px rgba(0,0,0,.06)}
+.dkbar div{height:100%;width:0;background:#3cc76b;border-radius:13px}
+.dkzz{position:absolute;font-size:44px;font-weight:800;color:#fff;-webkit-animation:dkzz 2.4s forwards;animation:dkzz 2.4s forwards}
+.dkbub{position:absolute;border-radius:50%;background:rgba(255,255,255,.88);box-shadow:inset 0 0 0 2px #bfe3ff}
+.dkdrop{position:absolute;width:10px;height:22px;border-radius:5px;background:#4db8e8;-webkit-animation:dkdrop .5s linear forwards;animation:dkdrop .5s linear forwards}
+.dktab{position:absolute;border-radius:22px;background:#fff;box-shadow:0 5px 0 rgba(0,0,0,.12);padding:6px;overflow:hidden}
+.dktab.on{background:#ffd23d}
+.dkit{position:absolute;background:#fff;border-radius:26px;box-shadow:0 6px 0 rgba(0,0,0,.12);overflow:hidden}
+.dkit.on{box-shadow:0 0 0 7px #3cc76b}
+.dkit.lock svg{opacity:.3}
+.dklock{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:22px;font-weight:800}
+.dkcols{position:absolute;bottom:0;text-align:center}
+.dksw{display:inline-block;margin:0 4px;border-radius:50%;box-shadow:0 4px 0 rgba(0,0,0,.18),inset 0 0 0 3px rgba(255,255,255,.6)}
+.dksw.on{box-shadow:0 0 0 5px #3cc76b}
+.dkcomp{position:absolute;border-radius:22px;background:#fef3e8;overflow:hidden;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.dkufade{position:absolute;left:0;top:0;right:0;bottom:0;box-shadow:inset 0 0 10px 9px #fef3e8;pointer-events:none}
+.dkucard{position:relative;margin:8px auto 0 auto;border-radius:28px;background:#fef3e8;overflow:hidden;box-shadow:0 5px 0 rgba(0,0,0,.1)}
+.dkurow{text-align:center;margin-top:10px;white-space:nowrap}
+.dkuhead,.dkutab{position:relative;display:inline-block;vertical-align:middle;margin:0 7px;background:#fff;box-shadow:0 5px 0 rgba(0,0,0,.12);overflow:hidden}
+.dkuhead{border-radius:50%;padding:5px}
+.dkutab{border-radius:20px}
+.dkutab svg{display:block;margin:8px auto 0 auto}
+.dkuhead.on,.dkutab.sel{box-shadow:0 0 0 6px #3cc76b}
+.dkutab.on{background:#ffd23d}
+.dkuhead.lock span,.dkutab.lock svg{opacity:.35}
+.dkmode span{margin:0}
+.dkdirt{position:absolute;border-radius:50%;background:#7a4b22}
+.dktear{position:absolute;background:#6cc5ff;border-radius:50% 50% 50% 50%/35% 35% 65% 65%}
+.dkdoll canvas{display:block}
+.dkgig{-webkit-animation:dkgig .5s;animation:dkgig .5s}
+.dka0{-webkit-animation:dka0 .44s ease-in-out infinite alternate;animation:dka0 .44s ease-in-out infinite alternate}
+.dka1{-webkit-animation:dka1 .26s ease-out infinite alternate;animation:dka1 .26s ease-out infinite alternate}
+.dka2{-webkit-animation:dka2 .4s ease-in-out infinite alternate;animation:dka2 .4s ease-in-out infinite alternate}
+.dka3{-webkit-animation:dka3 .6s linear infinite;animation:dka3 .6s linear infinite}
+@-webkit-keyframes dkgig{0%,100%{-webkit-transform:rotate(0)}25%{-webkit-transform:rotate(-5deg)}75%{-webkit-transform:rotate(5deg)}}
+@keyframes dkgig{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+@-webkit-keyframes dka0{0%{-webkit-transform:rotate(-7deg)}100%{-webkit-transform:rotate(7deg)}}
+@keyframes dka0{0%{transform:rotate(-7deg)}100%{transform:rotate(7deg)}}
+@-webkit-keyframes dka1{0%{-webkit-transform:translateY(0)}100%{-webkit-transform:translateY(-38px)}}
+@keyframes dka1{0%{transform:translateY(0)}100%{transform:translateY(-38px)}}
+@-webkit-keyframes dka2{0%{-webkit-transform:scaleX(1)}100%{-webkit-transform:scaleX(-1)}}
+@keyframes dka2{0%{transform:scaleX(1)}100%{transform:scaleX(-1)}}
+@-webkit-keyframes dka3{0%{-webkit-transform:translate(0,0) rotate(0)}25%{-webkit-transform:translate(-14px,-22px) rotate(-6deg)}50%{-webkit-transform:translate(0,0) rotate(0)}75%{-webkit-transform:translate(14px,-22px) rotate(6deg)}100%{-webkit-transform:translate(0,0) rotate(0)}}
+@keyframes dka3{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(-14px,-22px) rotate(-6deg)}50%{transform:translate(0,0) rotate(0)}75%{transform:translate(14px,-22px) rotate(6deg)}100%{transform:translate(0,0) rotate(0)}}
+@-webkit-keyframes dkzz{0%{-webkit-transform:translate(0,0) scale(.6);opacity:0}20%{opacity:1}100%{-webkit-transform:translate(46px,-130px) scale(1.5);opacity:0}}
+@keyframes dkzz{0%{transform:translate(0,0) scale(.6);opacity:0}20%{opacity:1}100%{transform:translate(46px,-130px) scale(1.5);opacity:0}}
+@-webkit-keyframes dkdrop{0%{-webkit-transform:translateY(0);opacity:1}100%{-webkit-transform:translateY(150px);opacity:0}}
+@keyframes dkdrop{0%{transform:translateY(0);opacity:1}100%{transform:translateY(150px);opacity:0}}
 </style>
 </head>
 <body>
 <div id="home" class="screen on">
   <div class="hero">🌈 Lekeplassen</div>
-  <div style="position:absolute;right:10px;bottom:6px;font-size:12px;color:#c9bfa9">v11</div>
+  <div style="position:absolute;right:10px;bottom:6px;font-size:12px;color:#c9bfa9">v12</div>
   <div class="tiles wrap" id="tiles"></div>
 </div>
 <div id="fx"></div>
@@ -402,7 +491,7 @@ var EMO_COLS = 11, EMO_ROWS = 11, EMO_LIST = ['\u23f0', '\u2601\ufe0f', '\u2614'
     }
     if (clipBuf[id]) { play(clipBuf[id]); return; }
     var x = new XMLHttpRequest();
-    x.open('GET', 'lyd/' + id + '.mp3', true); x.responseType = 'arraybuffer';
+    try { x.open('GET', 'lyd/' + id + '.mp3', true); x.responseType = 'arraybuffer'; } catch (e) { fail('xhr threw'); return; }
     x.onload = function () {
       if ((x.status !== 200 && x.status !== 0) || !x.response) { waFail[id] = 1; fail('http ' + x.status); return; }
       try {
@@ -413,7 +502,7 @@ var EMO_COLS = 11, EMO_ROWS = 11, EMO_LIST = ['\u23f0', '\u2601\ufe0f', '\u2614'
       } catch (e) { fail('decode threw ' + e); }
     };
     x.onerror = function () { fail('xhr error'); };
-    x.send();
+    try { x.send(); } catch (e) { fail('send threw'); }
   }
   // say('tekst') or say(['del 1', 'del 2']) - parts are played one after another
   function say(parts) {
@@ -693,14 +782,14 @@ var EMO_COLS = 11, EMO_ROWS = 11, EMO_LIST = ['\u23f0', '\u2601\ufe0f', '\u2614'
     hull: ['🎩', 'Manglende bokstav', '#e2d4ff'], tall: ['⬆️', 'Størst tall', '#bfe3ff'], dobbelt: ['🍒', 'Dobbelt og halvparten', '#ffc4b8'],
     partall: ['👟', 'Partall og oddetall', '#d4f0b0'], tekst: ['🏫', 'Tekstoppgaver', '#ffe7a3'], tekst2: ['🏫', 'Tekstoppgaver', '#ffe7a3'],
     hode: ['🌟', 'Hoderegning', '#c5f0ee'], dele: ['🍉', 'Dele', '#d8e4ff'], miks: ['🎉', 'Mattemiks', '#ffd0e8'], ordmiks: ['💛', 'Ordmiks', '#c9f2d4'],
-    huske2: ['🃏', 'Huskespill', '#c5f0ee'], pus4: ['🖼️', 'Puslespill', '#ffc4b8'], pus5: ['🖼️', 'Puslespill', '#e2d4ff']
+    dukke: ['👗', 'Sophie', '#ffd0e8'], huske2: ['🃏', 'Huskespill', '#c5f0ee'], pus4: ['🖼️', 'Puslespill', '#ffc4b8'], pus5: ['🖼️', 'Puslespill', '#e2d4ff']
   };
   var LEVELTAG = { pus2: '4 biter', pus3: '9 biter', pus4: '16 biter', pus5: '25 biter', huske: '12 kort', huske2: '20 kort', former: '3', former2: '5' };
   var GROUPS = [
     { e: '🐣', t: '1 til 3 år', label: '1–3 år', c: '#ffd6a8', games: ['biler', 'dyr', 'finndyr', 'finnbil', 'farger', 'storst', 'xylo', 'ballong', 'fyr', 'tittei', 'former', 'mate', 'skrape', 'kjor', 'vippe', 'pus2', 'tegne', 'fargelegg'] },
     { e: '🎒', t: '4 til 6 år', label: '4–6 år', c: '#c9f2d4', games: ['abc', 'finn', 'forbok', 'alfa', 'liten', 'les', 'ord', 'telle', 'flest', 'pluss', 'rekke', 'monster', 'skygge', 'odd', 'fang', 'muldvarp', 'labyrint', 'vippe', 'former2', 'huske', 'pus3', 'tegne', 'fargelegg'] },
-    { e: '🚀', t: '7 til 8 år', label: '7–8 år', c: '#d8e4ff', games: ['matte', 'gange', 'tall', 'dobbelt', 'partall', 'rekke2', 'tekst', 'klokka', 'stav', 'les2', 'hull', 'ordmiks', 'sudoku', 'skyv', 'romskip', 'slange', 'huske2', 'pus4', 'fargelegg'] },
-    { e: '⚡', t: '9 til 10 år', label: '9–10 år', c: '#ffd0e8', games: ['hode', 'gange', 'dele', 'rekke3', 'tekst2', 'miks', 'klokka', 'stav', 'hull', 'ordmiks', 'sudoku', 'skyv', 'romskip', 'slange', 'huske2', 'pus5'] }
+    { e: '🚀', t: '7 til 8 år', label: '7–8 år', c: '#d8e4ff', games: ['dukke', 'matte', 'gange', 'tall', 'dobbelt', 'partall', 'rekke2', 'tekst', 'klokka', 'stav', 'les2', 'hull', 'ordmiks', 'sudoku', 'skyv', 'romskip', 'slange', 'huske2', 'pus4', 'fargelegg'] },
+    { e: '⚡', t: '9 til 10 år', label: '9–10 år', c: '#ffd0e8', games: ['dukke', 'hode', 'gange', 'dele', 'rekke3', 'tekst2', 'miks', 'klokka', 'stav', 'hull', 'ordmiks', 'sudoku', 'skyv', 'romskip', 'slange', 'huske2', 'pus5'] }
   ];
   (function buildHome() {
     var tiles = $('tiles');
@@ -3220,11 +3309,917 @@ var EMO_COLS = 11, EMO_ROWS = 11, EMO_LIST = ['\u23f0', '\u2601\ufe0f', '\u2614'
 
   if (DEBUG) { window.__lek = { GENS: GENS, speaking: function () { return speaking; } }; }
 
+
+  /* ======================================================================
+     Sophie: les følelsen, velg det som hjelper, og tjen hjerter til klesskapet.
+     Hjerter gis bare for riktig valg på første forsøk, så det lønner seg å tenke først.
+     Dukken er 3D-modellen i sophie.js (GLB som tekst) og vises med WebGL uten bibliotek.
+     ====================================================================== */
+  var DK_FEEL = { glad: 'Glad', lei: 'Lei seg', sint: 'Sint', redd: 'Redd', sliten: 'Sliten', urolig: 'Urolig' };
+  var DK_HELP = {
+    pust: ['☁️', 'Puste rolig', 'Hold fingeren på ballongen mens Sophie puster inn.'],
+    klem: ['❤️', 'Få en klem', 'Hold på hjertet og gi Sophie en lang klem.'],
+    tell: ['🔢', 'Telle til ti', 'Tell rolig til ti. Trykk på tallet når det lyser.'],
+    mat: ['🍎', 'Spise litt mat', 'Dra maten til munnen.'],
+    sove: ['🌙', 'Hvile litt', 'Trykk på månen, så får Sophie hvile.'],
+    bad: ['💧', 'Vaske seg', 'Gni med såpe til Sophie er ren.'],
+    dans: ['🎵', 'Danse og riste løs', 'Velg en sang og dans!'],
+    kaste: ['💥', 'Kaste ting i veggen'],
+    rope: ['⚡', 'Rope stygge ord'],
+    late: ['🤔', 'Late som ingenting'],
+    giopp: ['🗑', 'Gi opp alt sammen'],
+    godteri: ['🍦', 'Spise masse godteri'],
+    oppe: ['⏰', 'Bli oppe hele natta']
+  };
+  // [følelse, det Sophie sier, det som hjelper, noe som gjør det verre, noe som ikke passer nå]
+  var DK_SCEN = [
+    ['sint', 'Lillebror ødela tegningen min!', 'pust', 'kaste', 'mat'],
+    ['lei', 'Jeg mistet isen min på bakken.', 'klem', 'late', 'bad'],
+    ['redd', 'Det tordner ute, og det er så høyt!', 'klem', 'oppe', 'bad'],
+    ['sliten', 'Jeg har lekt hele dagen. Øynene mine glir igjen.', 'sove', 'godteri', 'dans'],
+    ['urolig', 'Jeg skal stå på scenen i dag. Det kribler i hele magen!', 'pust', 'giopp', 'sove'],
+    ['sint', 'Magen min rumler, og alt er bare dumt!', 'mat', 'rope', 'dans'],
+    ['lei', 'Ingen ville leke med meg i friminuttet.', 'klem', 'kaste', 'mat'],
+    ['urolig', 'Jeg har sittet stille så lenge. Kroppen min vil hoppe!', 'dans', 'rope', 'sove'],
+    ['sint', 'Jeg tapte spillet, enda jeg prøvde så hardt!', 'tell', 'kaste', 'bad'],
+    ['redd', 'Jeg hadde en skummel drøm.', 'pust', 'oppe', 'mat'],
+    ['lei', 'Jeg falt i en sølepytt. Alt er vått og ekkelt.', 'bad', 'giopp', 'tell'],
+    ['sliten', 'Jeg sov så dårlig i natt. Alt er vanskelig i dag.', 'sove', 'rope', 'dans'],
+    ['sint', 'Noen tok ballen min uten å spørre!', 'tell', 'rope', 'sove'],
+    ['urolig', 'I morgen er det bursdagen min! Jeg klarer ikke å sitte i ro.', 'dans', 'godteri', 'bad']
+  ];
+  var DK_SAY = {
+    q1: 'Hvordan har Sophie det?', q2: 'Hva kan hjelpe Sophie?', feil1: 'Se godt på ansiktet. Tenk deg om.',
+    verre: 'Det gjør det bare verre. Tenk deg om.', passer: 'Det er ikke det Sophie trenger nå.',
+    bedre: 'Nå har Sophie det bedre!', nytt: 'Du har fått noe nytt i klesskapet!', tenk: 'Tenk deg om før du velger, så får du hjerter.',
+    inn: 'Pust inn', ut: 'Slipp, og pust rolig ut', skap: 'Velg klær til Sophie!', fin: 'Så fin du er!', natt: 'God natt!', morgen: 'God morgen!',
+    dusj: 'Nå kan du skylle med dusjen.', las: 'Hjelp Sophie, så får du flere hjerter.',
+    venn: 'Her er vennene til Sophie. Børst manen, og pynt dem!', myk: 'Så myk og fin!', lumi: 'Lumi', tindra: 'Tindra'
+  };
+  window.__dukkePhrases = function () {
+    var out = ['Sophie'], k, i;
+    for (k in DK_SAY) { if (DK_SAY.hasOwnProperty(k)) { out.push(DK_SAY[k]); } }
+    for (k in DK_FEEL) { if (DK_FEEL.hasOwnProperty(k)) { out.push(DK_FEEL[k]); out.push('Ja, Sophie er ' + DK_FEEL[k].toLowerCase() + '.'); } }
+    for (k in DK_HELP) { if (DK_HELP.hasOwnProperty(k) && DK_HELP[k][2]) { out.push(DK_HELP[k][2]); } }
+    for (i = 0; i < DK_SCEN.length; i++) { out.push(DK_SCEN[i][1]); }
+    return out;
+  };
+  (function () {
+    var body = makeScreen('dukke', 'Sophie');
+    var area = fill(el('div')); body.appendChild(area);
+
+    /* ----- små tegnehjelpere (SVG som tekst) til bakgrunner, seng og ikoner ----- */
+    function shade(hex, f) {
+      var n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255, t = f < 0 ? 0 : 255, p = Math.abs(f);
+      function m(v) { v = Math.round(v + (t - v) * p); return (v < 16 ? '0' : '') + v.toString(16); }
+      return '#' + m(r) + m(g) + m(b);
+    }
+    function P(d, c, st) { return '<path d="' + d + '" fill="' + c + '"' + (st === 0 ? '' : ' stroke="' + (st || shade(c, -0.2)) + '" stroke-width="3" stroke-linejoin="round"') + '/>'; }
+    function LN(d, c, w) { return '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"/>'; }
+    function CI(x, y, r, c, st, op) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + c + '"' + (st ? ' stroke="' + st + '" stroke-width="3"' : '') + (op ? ' opacity="' + op + '"' : '') + '/>'; }
+    function EL(x, y, rx, ry, c, st, op) { return '<ellipse cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + ry + '" fill="' + c + '"' + (st ? ' stroke="' + st + '" stroke-width="3"' : '') + (op ? ' opacity="' + op + '"' : '') + '/>'; }
+    function R(x, y, w, h, c, rx, st) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + c + '"' + (rx ? ' rx="' + rx + '" ry="' + rx + '"' : '') + (st ? ' stroke="' + st + '" stroke-width="3"' : '') + '/>'; }
+    function STAR(cx, cy, r, c) {
+      var p = [], i, a, rr;
+      for (i = 0; i < 10; i++) { a = -Math.PI / 2 + i * Math.PI / 5; rr = i % 2 ? r * 0.45 : r; p.push((cx + Math.cos(a) * rr).toFixed(1) + ',' + (cy + Math.sin(a) * rr).toFixed(1)); }
+      return '<polygon points="' + p.join(' ') + '" fill="' + c + '"/>';
+    }
+    function HEART(cx, cy, s, c) {
+      return '<path d="M' + cx + ' ' + (cy + s) + ' C' + (cx - 1.6 * s) + ' ' + (cy - 0.1 * s) + ' ' + (cx - 0.7 * s) + ' ' + (cy - 1.2 * s) + ' ' + cx + ' ' + (cy - 0.35 * s) +
+        ' C' + (cx + 0.7 * s) + ' ' + (cy - 1.2 * s) + ' ' + (cx + 1.6 * s) + ' ' + (cy - 0.1 * s) + ' ' + cx + ' ' + (cy + s) + ' Z" fill="' + c + '"/>';
+    }
+    function svg(inner, box, w, h, par) {
+      return '<svg viewBox="' + box.join(' ') + '" width="' + w + '" height="' + h + '"' + (par ? ' preserveAspectRatio="' + par + '"' : '') + ' style="display:block">' + inner + '</svg>';
+    }
+    var BGS = ['rom', 'park', 'strand', 'slott'];
+    function bgInner(id) {
+      var s = '', i;
+      if (id === 'park') {
+        s = R(0, 0, 400, 600, '#bfe3ff') + CI(330, 80, 40, '#ffd23d') + EL(110, 110, 50, 20, '#fff') + EL(150, 96, 40, 22, '#fff') + EL(100, 480, 260, 90, '#9bdc7a') + EL(330, 490, 240, 80, '#86d166') + R(0, 480, 400, 120, '#7fcf5f') +
+          R(34, 300, 26, 190, '#a9703f') + CI(47, 262, 70, '#4fb857') + CI(10, 310, 44, '#4fb857') + CI(90, 306, 46, '#4fb857');
+        for (i = 0; i < 6; i++) { s += CI(40 + i * 62, 530 + (i % 2) * 34, 7, ['#ff7fc8', '#fff', '#ffd23d'][i % 3]); }
+      } else if (id === 'strand') {
+        s = R(0, 0, 400, 600, '#cdeeff') + CI(70, 80, 40, '#ffd23d') + R(0, 300, 400, 150, '#4db8e8') + LN('M20 340 Q50 330 80 340 Q110 350 140 340', '#fff', 4) + LN('M240 380 Q270 370 300 380 Q330 390 360 380', '#fff', 4) +
+          R(0, 440, 400, 160, '#ffe2a0') + CI(336, 526, 28, '#fff', '#e6e6e6') + P('M336 498 Q350 526 336 554 Q322 526 336 498 Z', '#ff5c7a', 0) + STAR(56, 546, 22, '#ff9a2e');
+      } else if (id === 'slott') {
+        s = R(0, 0, 400, 600, '#d9c8ff') + STAR(60, 60, 10, '#fff') + STAR(200, 40, 8, '#fff') + STAR(350, 90, 10, '#fff') + R(70, 250, 260, 230, '#f6dcee') + R(36, 180, 76, 300, '#fbe9f5') + R(288, 180, 76, 300, '#fbe9f5') + R(160, 150, 80, 330, '#fbe9f5') +
+          P('M26 182 L74 92 L122 182 Z', '#ff7fc8') + P('M278 182 L326 92 L374 182 Z', '#ff7fc8') + P('M150 152 L200 62 L250 152 Z', '#a45cff') + P('M172 480 L172 410 Q200 376 228 410 L228 480 Z', '#a45cff') +
+          R(60, 230, 26, 40, '#a8c8ff', 13) + R(312, 230, 26, 40, '#a8c8ff', 13) + R(187, 200, 26, 40, '#a8c8ff', 13) + R(0, 478, 400, 122, '#b9e59a') + P('M172 478 L228 478 L300 600 L100 600 Z', '#ffe2a0', 0);
+      } else if (id === 'eng') {
+        s = R(0, 0, 400, 600, '#cfeaff');
+        var rb = ['#ff8fa3', '#ffc46b', '#ffe97a', '#9be39b', '#8fc9ff', '#c9a8ff'];
+        for (i = 0; i < rb.length; i++) { s += '<circle cx="200" cy="470" r="' + (250 - i * 16) + '" fill="none" stroke="' + rb[i] + '" stroke-width="17"/>'; }
+        s += EL(70, 120, 52, 22, '#fff') + EL(112, 104, 40, 24, '#fff') + EL(330, 170, 46, 20, '#fff') + EL(60, 470, 240, 90, '#a8e08a') + EL(340, 480, 250, 90, '#93d674') + R(0, 470, 400, 130, '#8ad06a');
+        for (i = 0; i < 8; i++) { s += CI(24 + i * 50, 516 + (i % 3) * 26, 7, ['#ff9ecb', '#fff', '#ffe27a', '#c9a8ff'][i % 4]); }
+      } else if (id === 'bad') {
+        s = R(0, 0, 400, 600, '#d6f0ff');
+        for (i = 1; i < 8; i++) { s += LN('M' + (i * 50) + ' 0 L' + (i * 50) + ' 500', '#c2e4f7', 2) + LN('M0 ' + (i * 62) + ' L400 ' + (i * 62), '#c2e4f7', 2); }
+        s += R(0, 500, 400, 100, '#a9d3ea') + CI(60, 90, 16, '#fff', 0, 0.7) + CI(90, 60, 9, '#fff', 0, 0.7) + CI(340, 130, 20, '#fff', 0, 0.7);
+      } else if (id === 'sove') {
+        s = R(0, 0, 400, 600, '#e6c8a0');
+        for (i = 1; i < 7; i++) { s += LN('M0 ' + (i * 90) + ' L400 ' + (i * 90), '#d9b88c', 3); }
+      } else if (id === 'disco') {
+        s = R(0, 0, 400, 600, '#32245f') + CI(70, 130, 100, '#ff5c7a', 0, 0.35) + CI(320, 110, 110, '#3d8bff', 0, 0.35) + CI(200, 300, 120, '#ffd23d', 0, 0.22) + CI(90, 430, 90, '#3cc76b', 0, 0.3) + CI(330, 420, 90, '#a45cff', 0, 0.4) +
+          R(0, 500, 400, 100, '#241a47') + STAR(50, 50, 10, '#fff') + STAR(360, 250, 9, '#fff') + STAR(200, 80, 12, '#fff');
+      } else {
+        s = R(0, 0, 400, 600, '#ffe6f0') + R(0, 470, 400, 130, '#e9c9a2') + R(0, 460, 400, 12, '#fff') + R(30, 84, 126, 146, '#fff', 8) + R(40, 94, 106, 126, '#bfe3ff') + LN('M93 94 L93 220', '#fff', 6) + LN('M40 157 L146 157', '#fff', 6) +
+          R(266, 104, 92, 78, '#fff', 8, '#f3bfd4') + HEART(312, 144, 20, '#ff7fc8') + EL(200, 556, 185, 36, '#ffb3d1') + EL(200, 556, 145, 25, '#ffd0e8');
+      }
+      return s;
+    }
+
+    /* ----- lagret tilstand ----- */
+    var KEY = 'lekeplassen.sophie';
+    var COLS = ['#ff5c7a', '#3d8bff', '#3cc76b', '#ffd23d', '#a45cff', '#ff7fc8', '#20b8b0', '#ff9a2e', '#ffffff', '#4a4a63'];
+    var S = { jakke: true, col: { jakke: null, topp: null, bukse: null, sko: null }, bg: 'rom', hearts: 0, n: 0, venn: 'lumi', uni: { lumi: {}, tindra: {} } };
+    try {
+      var saved = JSON.parse(window.localStorage.getItem(KEY) || 'null');
+      if (saved && typeof saved === 'object') { for (var sk in S) { if (S.hasOwnProperty(sk) && saved.hasOwnProperty(sk)) { S[sk] = saved[sk]; } } }
+    } catch (e) {}
+    if (!S.col || typeof S.col !== 'object') { S.col = {}; }
+    if (!S.uni || typeof S.uni !== 'object' || !S.uni.lumi || !S.uni.tindra) { S.uni = { lumi: {}, tindra: {} }; }
+    if (S.venn !== 'tindra') { S.venn = 'lumi'; }
+    function save() { try { window.localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+    // plaggene: hvilke deler av modellen de er, og hvilke materialer som får ny farge (det første er hovedfargen)
+    var GARM = {
+      jakke: { groups: ['Garment_Jacket'], tint: ['Denim blue', 'Denim folded edge', 'Denim seam blue'] },
+      topp: { groups: ['Base_TShirt'], tint: ['Cream cotton T shirt'] },
+      bukse: { groups: ['Garment_Trousers'], tint: ['Dusty rose trousers', 'Trouser seam'] },
+      sko: { groups: ['Shoe_Right', 'Shoe_Left'], tint: ['Ivory sneakers'] }
+    };
+    var GKEYS = ['jakke', 'topp', 'bukse', 'sko'];
+    // rekkefølgen ting låses opp i: én ny ting for hvert andre hjerte. Originalfargen og de tre første fargene er alltid åpne.
+    // enhjørningene Lumi og Tindra: pledd, sløyfe og manpynt. Det første av hvert er alltid åpent.
+    var UOPT = {
+      upledd: ['#c9a8ff', '#9ee0c5', '#ff9ecb', '#ffd86b', '#8fc9ff'],
+      usloyfe: ['#ff7fc8', '#a45cff', '#3d8bff', '#ffd23d'],
+      upynt: ['blomst', 'stjerne', 'hjerte', 'krone']
+    };
+    var UKEYS = ['upledd', 'usloyfe', 'upynt'], UQ = [];
+    (function () { for (var j = 1; j < 5; j++) { for (var k = 0; k < UKEYS.length; k++) { if (UOPT[UKEYS[k]][j]) { UQ.push(UKEYS[k] + ':' + UOPT[UKEYS[k]][j]); } } } })();
+    var LOCKS = ['venn:tindra'];
+    (function () {
+      for (var i = 3; i < COLS.length; i++) {
+        if (UQ.length) { LOCKS.push(UQ.shift()); }
+        for (var k = 0; k < GKEYS.length; k++) { LOCKS.push(GKEYS[k] + ':' + COLS[i]); }
+        if (UQ.length) { LOCKS.push(UQ.shift()); }
+        if (i === 3) { LOCKS.push('sted:park'); } if (i === 5) { LOCKS.push('sted:strand'); } if (i === 7) { LOCKS.push('sted:slott'); }
+      }
+    })();
+    function need(key) { var i = LOCKS.indexOf(key); return i < 0 ? 0 : (i + 1) * 2; }
+    function open(key) { return S.hearts >= need(key); }
+
+    /* ----- skjermen ----- */
+    var stage = el('div', 'dkstage'), bgEl = el('div', 'dkbg'), bedEl = el('div', 'dkfx'), dollEl = el('div', 'dkdoll'), compEl = el('div', 'dkcomp'), ovEl = el('div', 'dkfx'), night = el('div', 'dknight'), fxEl = el('div', 'dkfx');
+    var panel = el('div', 'dkpanel'), pHelp = fill(el('div')), pWard = fill(el('div')), pAct = fill(el('div')), pUni = fill(el('div'));
+    stage.appendChild(bgEl); stage.appendChild(bedEl); stage.appendChild(dollEl); stage.appendChild(compEl); stage.appendChild(ovEl); stage.appendChild(night); stage.appendChild(fxEl);
+    panel.appendChild(pHelp); panel.appendChild(pWard); panel.appendChild(pAct); panel.appendChild(pUni);
+    area.appendChild(stage); area.appendChild(panel);
+    var btnRnd = el('div', 'dkround l', '🔀'), btnClr = el('div', 'dkround r', '🔁');
+    stage.appendChild(btnRnd); stage.appendChild(btnClr);
+    var right = $('dukkeRight');
+    var heartEl = el('span', 'dkhearts', ''), mHelp = el('span', 'dkmode', '❤️'), mWard = el('span', 'dkmode', '👗'), mUni = el('span', 'dkmode', '');
+    right.appendChild(heartEl); right.appendChild(mHelp); right.appendChild(mWard); right.appendChild(mUni);
+
+    var W = 1024, H = 672, sw = 450, dw = 0, dh = 0, pw = 0;
+    var mode = 'hjelp', mood = 'glad', faceO = null, scene = '', tab = 'jakke';
+    var M = null, order = null, stopAct = null, timers = [], blinkT = null, tuneT = null, dirt = null, teddy = false;
+    function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
+    function clearTimers() { for (var i = 0; i < timers.length; i++) { clearTimeout(timers[i]); } timers = []; }
+
+    /* ----- Sophie i 3D ----- */
+    var cv = document.createElement('canvas'), gl = null, loc = {}, parts = [], ready = false, failed = '', yaw = 0, hidden = {}, faceSig = '';
+    var FOV = 24 * Math.PI / 180, TAN = Math.tan(FOV / 2), CAMY = 0.9, CAMH = 0.985, bbox = {}, thumbs = {}, snapC = document.createElement('canvas');
+    cv.style.display = 'block'; dollEl.appendChild(cv);
+    function srgb(v) { return Math.pow(Math.max(0, Math.min(1, v)), 1 / 2.2); }
+    function hexRgb(h) { var n = parseInt(h.slice(1), 16); return [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]; }
+    function lum(c) { return 0.3 * c[0] + 0.6 * c[1] + 0.1 * c[2]; }
+    function initGL() {
+      var o = { alpha: true, antialias: true, depth: true };
+      gl = cv.getContext('webgl', o) || cv.getContext('experimental-webgl', o);
+      if (!gl) { throw new Error('no webgl'); }
+      function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { throw new Error('shader ' + gl.getShaderInfoLog(s)); } return s; }
+      var pr = gl.createProgram();
+      gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec3 aP;attribute vec3 aN;attribute vec3 aC;uniform mat4 uMVP;uniform vec3 uR0;uniform vec3 uR2;varying vec3 vN;varying vec3 vC;' +
+        'void main(){vN=vec3(dot(uR0,aN),aN.y,dot(uR2,aN));vC=aC;gl_Position=uMVP*vec4(aP,1.0);}'));
+      gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, 'precision mediump float;varying vec3 vN;varying vec3 vC;uniform vec3 uCol;' +
+        'void main(){vec3 n=normalize(vN);if(!gl_FrontFacing){n=-n;}float d=dot(n,normalize(vec3(0.35,0.5,0.8)));float l=0.66+0.36*d;float rim=pow(1.0-abs(n.z),3.0)*0.10;' +
+        'gl_FragColor=vec4(uCol*vC*l+rim,1.0);}'));
+      gl.bindAttribLocation(pr, 0, 'aP'); gl.bindAttribLocation(pr, 1, 'aN'); gl.bindAttribLocation(pr, 2, 'aC');
+      gl.linkProgram(pr);
+      if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { throw new Error('link'); }
+      gl.useProgram(pr);
+      loc.mvp = gl.getUniformLocation(pr, 'uMVP'); loc.r0 = gl.getUniformLocation(pr, 'uR0'); loc.r2 = gl.getUniformLocation(pr, 'uR2'); loc.col = gl.getUniformLocation(pr, 'uCol');
+      gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
+      gl.enableVertexAttribArray(0); gl.enableVertexAttribArray(1);
+    }
+    function b64(s) { var bin = window.atob(s), n = bin.length, u = new Uint8Array(n), i; for (i = 0; i < n; i++) { u[i] = bin.charCodeAt(i); } return u.buffer; }
+    function parseModel(buf) {
+      var dv = new DataView(buf), jl = dv.getUint32(12, true), u8 = new Uint8Array(buf, 20, jl), s = '', i;
+      for (i = 0; i < jl; i++) { s += String.fromCharCode(u8[i]); }
+      var js = JSON.parse(decodeURIComponent(escape(s))), bin = 20 + jl + 8;
+      function arr(ai, T, size) {
+        var a = js.accessors[ai], bv = js.bufferViews[a.bufferView], off = bin + (bv.byteOffset || 0) + (a.byteOffset || 0);
+        var n = a.count * (a.type === 'VEC3' ? 3 : (a.type === 'VEC2' ? 2 : (a.type === 'VEC4' ? 4 : 1)));
+        return off % size === 0 ? new T(buf, off, n) : new T(buf.slice(off, off + n * size));
+      }
+      function vbo(target, data, dyn) { var b = gl.createBuffer(); gl.bindBuffer(target, b); gl.bufferData(target, data, dyn ? gl.DYNAMIC_DRAW : gl.STATIC_DRAW); return b; }
+      function add(mesh, group, t) {
+        for (var q = 0; q < mesh.primitives.length; q++) {
+          var pr = mesh.primitives[q], mat = js.materials[pr.material] || {}, bc = (mat.pbrMetallicRoughness || {}).baseColorFactor || [1, 1, 1, 1];
+          var src = arr(pr.attributes.POSITION, Float32Array, 4), pos = new Float32Array(src.length), k, name = mat.name || '';
+          var bb = bbox[group] || (bbox[group] = [9, 9, -9, -9]);
+          for (k = 0; k < src.length; k += 3) {
+            pos[k] = src[k] + t[0]; pos[k + 1] = src[k + 1] + t[1]; pos[k + 2] = src[k + 2] + t[2];
+            if (pos[k] < bb[0]) { bb[0] = pos[k]; } if (pos[k] > bb[2]) { bb[2] = pos[k]; } if (pos[k + 1] < bb[1]) { bb[1] = pos[k + 1]; } if (pos[k + 1] > bb[3]) { bb[3] = pos[k + 1]; }
+          }
+          var p = { group: group, mat: name, col: [srgb(bc[0]), srgb(bc[1]), srgb(bc[2])], n: 0, g: null, f: 0, face: null, hide: false, cb: null };
+          if (group === 'Face') { p.face = name === 'Honey hair locks' ? 'brow' : (name === 'Soft rose lips' ? 'lips' : (name === 'Ivory smile' ? 'teeth' : (name === 'Smile interior' ? 'inner' : null))); }
+          if (group === 'Eyes') { p.face = name.indexOf('Skin') === 0 ? 'lid' : (name === 'Pupils' ? 'pupil' : 'eye'); }
+          if (p.face) { p.orig = pos; p.pos = new Float32Array(pos.length); p.pos.set(pos); }
+          p.vb = vbo(gl.ARRAY_BUFFER, pos, !!p.face);
+          p.nb = vbo(gl.ARRAY_BUFFER, arr(pr.attributes.NORMAL, Float32Array, 4));
+          if (pr.attributes.COLOR_0 !== undefined) {
+            var ca = js.accessors[pr.attributes.COLOR_0], cs = arr(pr.attributes.COLOR_0, Float32Array, 4), st = ca.type === 'VEC4' ? 4 : 3, cc = new Float32Array(ca.count * 3);
+            for (k = 0; k < ca.count; k++) { cc[k * 3] = srgb(cs[k * st]); cc[k * 3 + 1] = srgb(cs[k * st + 1]); cc[k * 3 + 2] = srgb(cs[k * st + 2]); }
+            p.cb = vbo(gl.ARRAY_BUFFER, cc);
+          }
+          var idx = arr(pr.indices, Uint16Array, 2);
+          p.ib = vbo(gl.ELEMENT_ARRAY_BUFFER, idx); p.n = idx.length;
+          parts.push(p);
+        }
+      }
+      function walk(ni, group, t) {
+        var n = js.nodes[ni], tr = n.translation || [0, 0, 0], tt = [t[0] + tr[0], t[1] + tr[1], t[2] + tr[2]], k;
+        if (n.mesh !== undefined) { add(js.meshes[n.mesh], group, tt); }
+        if (n.children) { for (k = 0; k < n.children.length; k++) { walk(n.children[k], group, tt); } }
+      }
+      var roots = js.scenes[js.scene || 0].nodes;
+      for (i = 0; i < roots.length; i++) { walk(roots[i], js.nodes[roots[i]].name || '', [0, 0, 0]); }
+      // hvor mye lysere eller mørkere hver fargbar del er enn plaggets hovedfarge
+      for (var g in GARM) {
+        if (!GARM.hasOwnProperty(g)) { continue; }
+        var main = null, j;
+        for (j = 0; j < parts.length; j++) { if (GARM[g].groups.indexOf(parts[j].group) > -1 && parts[j].mat === GARM[g].tint[0]) { main = parts[j]; break; } }
+        for (j = 0; j < parts.length; j++) {
+          if (GARM[g].groups.indexOf(parts[j].group) > -1) { parts[j].g = g; if (main && GARM[g].tint.indexOf(parts[j].mat) > -1) { parts[j].f = lum(parts[j].col) / Math.max(0.05, lum(main.col)); } }
+        }
+      }
+    }
+    function mul(a, b) { var o = [], i, j, k, s; for (i = 0; i < 4; i++) { for (j = 0; j < 4; j++) { s = 0; for (k = 0; k < 4; k++) { s += a[k * 4 + j] * b[i * 4 + k]; } o[i * 4 + j] = s; } } return o; }
+    // cam: { cx, cy, h (halv høyde i meter), yaw, col (fargevalg), only (grupper) }
+    function drawScene(cam) {
+      var dist = cam.h / TAN, asp = cv.width / cv.height, t = 1 / TAN, n = Math.max(0.1, dist - 1.6), f = dist + 1.6, c = Math.cos(cam.yaw || 0), s = Math.sin(cam.yaw || 0), i, p, col, over = cam.col || S.col;
+      var pm = [t / asp, 0, 0, 0, 0, t, 0, 0, 0, 0, (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0];
+      var mv = [c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, -cam.cx, -cam.cy, -dist, 1];
+      gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.uniformMatrix4fv(loc.mvp, false, new Float32Array(mul(pm, mv)));
+      gl.uniform3f(loc.r0, c, 0, s); gl.uniform3f(loc.r2, -s, 0, c);
+      for (i = 0; i < parts.length; i++) {
+        p = parts[i];
+        if (p.hide || (cam.only ? cam.only.indexOf(p.group) < 0 : hidden[p.group])) { continue; }
+        col = p.col;
+        if (p.g && p.f && over[p.g]) { col = hexRgb(over[p.g]); col = [Math.min(1, col[0] * p.f), Math.min(1, col[1] * p.f), Math.min(1, col[2] * p.f)]; }
+        gl.uniform3f(loc.col, col[0], col[1], col[2]);
+        gl.bindBuffer(gl.ARRAY_BUFFER, p.vb); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+        gl.bindBuffer(gl.ARRAY_BUFFER, p.nb); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 0, 0);
+        if (p.cb) { gl.enableVertexAttribArray(2); gl.bindBuffer(gl.ARRAY_BUFFER, p.cb); gl.vertexAttribPointer(2, 3, gl.FLOAT, false, 0, 0); }
+        else { gl.disableVertexAttribArray(2); gl.vertexAttrib3f(2, 1, 1, 1); }
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, p.ib);
+        gl.drawElements(gl.TRIANGLES, p.n, gl.UNSIGNED_SHORT, 0);
+      }
+    }
+    function draw() { if (ready) { drawScene({ cx: 0, cy: CAMY, h: CAMH, yaw: yaw }); } }
+    // et lite bilde (kvadrat) av en del av Sophie, til knapper. hw = halv bredde i meter.
+    function snap(key, cx, cy, hw, only, col) {
+      if (thumbs[key]) { return thumbs[key]; }
+      drawScene({ cx: cx, cy: cy, h: hw * cv.height / cv.width, yaw: 0, only: only, col: col });
+      snapC.width = snapC.height = 176;
+      var g = snapC.getContext('2d'), u = '';
+      g.clearRect(0, 0, 176, 176); g.drawImage(cv, 0, (cv.height - cv.width) / 2, cv.width, cv.width, 0, 0, 176, 176);
+      try { u = snapC.toDataURL('image/png'); } catch (e) {}
+      thumbs[key] = u; return u;
+    }
+    function img(u, px, round) { return '<img src="' + u + '" width="' + px + '" height="' + px + '" style="display:block' + (round ? ';border-radius:50%;background:#fff3e0' : '') + '">'; }
+    // ansiktsuttrykk lages ved å flytte på øyenbryn, munn og øyne som allerede finnes i modellen
+    // b = øyenbryn [venstre vinkel, høyre vinkel, opp/ned], m = munn [bredde, høyde (minus = sur munn)], e = øyne (høyde), p = pupiller
+    var FACES = {
+      glad: { b: [0, 0, 0], m: [1, 1], e: 1 },
+      lei: { b: [0.42, 0.42, -0.004], m: [0.85, -0.5], e: 0.85 },
+      sint: { b: [-0.5, -0.5, -0.014], m: [0.8, -0.6], e: 0.78 },
+      redd: { b: [0.2, 0.2, 0.02], m: [0.4, -1.3], e: 1.12, p: 0.7 },
+      sliten: { b: [0.12, 0.12, -0.008], m: [0.5, -0.25], e: 0.42 },
+      urolig: { b: [0.36, -0.14, 0.006], m: [0.8, 0.14], e: 1 }
+    };
+    function applyFace(m, o) {
+      o = o || {};
+      var F = FACES[m] || FACES.glad, ey = o.eyes === 'closed' ? 0.08 : (o.eyes === 'happy' ? 0.14 : F.e), pu = o.eyes ? 1 : (F.p || 1);
+      var mo = o.mouth === 'open' ? [0.7, 1.7] : (o.mouth === 'chew' ? [0.6, 0.5] : (o.mouth === 'glad' || o.eyes === 'happy' ? [1, 1] : F.m)), br = o.eyes === 'happy' ? FACES.glad.b : F.b;
+      var sig = [ey, pu, mo[0], mo[1], br[0], br[1], br[2]].join(','), i, k, p, a, d, x, y, sd, cx, c, s;
+      if (sig === faceSig) { return; }
+      faceSig = sig;
+      for (i = 0; i < parts.length; i++) {
+        p = parts[i];
+        if (!p.face) { continue; }
+        a = p.orig; d = p.pos;
+        for (k = 0; k < a.length; k += 3) {
+          x = a[k]; y = a[k + 1];
+          if (p.face === 'brow') {
+            sd = x < 0 ? -1 : 1; cx = sd * 0.0855; c = Math.cos(sd < 0 ? br[0] : -br[1]); s = Math.sin(sd < 0 ? br[0] : -br[1]);
+            d[k] = cx + (x - cx) * c - (y - 1.604) * s; d[k + 1] = 1.604 + (x - cx) * s + (y - 1.604) * c + br[2];
+          } else if (p.face === 'lips' || p.face === 'teeth' || p.face === 'inner') {
+            d[k] = x * mo[0]; d[k + 1] = 1.405 + (y - 1.405) * mo[1];
+          } else {
+            if (p.face === 'pupil') { cx = x < 0 ? -0.085 : 0.085; x = cx + (x - cx) * pu; y = 1.532 + (y - 1.532) * pu; }
+            d[k] = x; d[k + 1] = 1.532 + (y - 1.532) * ey;
+          }
+        }
+        gl.bindBuffer(gl.ARRAY_BUFFER, p.vb); gl.bufferData(gl.ARRAY_BUFFER, d, gl.DYNAMIC_DRAW);
+        if (p.face === 'teeth') { p.hide = mo[1] < 0.9; }
+      }
+    }
+    // fra et punkt på Sophie (meter) til piksler på scenen
+    function toPx(x, y, z) {
+      var c = Math.cos(yaw), s = Math.sin(yaw), dist = CAMH / TAN, xr = c * x + s * z, zr = -s * x + c * z, w = dist - zr;
+      return { x: dollEl.offsetLeft + (0.5 + 0.5 * xr / (TAN * (dw / dh)) / w) * dw, y: dollEl.offsetTop + (0.5 - 0.5 * (y - CAMY) / TAN / w) * dh };
+    }
+    function box(inner) { return '<div style="position:absolute;left:' + dollEl.offsetLeft + 'px;top:' + dollEl.offsetTop + 'px">' + svg(inner, [0, 0, 420, 600], dw, dh) + '</div>'; }
+    function render() {
+      if (!ready) { return; }
+      var bg = scene === 'bad' ? 'bad' : (scene === 'sove' ? 'sove' : (scene === 'dans' ? 'disco' : (mode === 'venn' ? 'eng' : S.bg))), o = '', i, a, p, sz;
+      if (bgEl.getAttribute('data-bg') !== bg) { bgEl.setAttribute('data-bg', bg); bgEl.innerHTML = svg(bgInner(bg), [0, 0, 400, 600], '100%', '100%', 'xMidYMax slice'); }
+      hidden = {};
+      if (!S.jakke || scene === 'sove') { hidden.Garment_Jacket = 1; }
+      if (scene === 'sove') { hidden.Glasses = 1; }
+      applyFace(mood, faceO);
+      a = scene === 'sove' ? '1' : '';
+      if (bedEl.getAttribute('data-on') !== a) {
+        bedEl.setAttribute('data-on', a);
+        bedEl.innerHTML = a ? box(R(10, 0, 400, 60, '#b9824f', 24) + R(20, 22, 380, 574, '#fffaf0', 34, '#eadfc8') + R(100, 12, 220, 196, '#e3efff', 44, '#c5d8f5')) : '';
+      }
+      if (scene === 'sove') {
+        var b = '';
+        if (teddy) { b += CI(312, 196, 11, '#b07a45') + CI(350, 196, 11, '#b07a45') + CI(331, 214, 24, '#b07a45', '#8f6033') + CI(331, 223, 10, '#e9cfa6') + CI(322, 210, 3, '#3a2a22') + CI(340, 210, 3, '#3a2a22') + EL(331, 258, 22, 28, '#b07a45'); }
+        b += P('M20 250 Q210 226 400 250 L400 562 Q400 596 366 596 L54 596 Q20 596 20 562 Z', '#c9a8ff', '#a988e6') + P('M20 250 Q210 226 400 250 L400 286 Q210 262 20 286 Z', '#ffffff', '#e2d4ff');
+        a = [[80, 350], [170, 420], [290, 370], [340, 470], [110, 510], [240, 510]];
+        for (i = 0; i < a.length; i++) { b += STAR(a[i][0], a[i][1], 14, '#ffe27a'); }
+        o += box(b);
+      }
+      if (scene === 'bad' && dirt) {
+        sz = Math.round(dw * 0.085);
+        for (i = 0; i < dirt.length; i++) {
+          if (dirt[i].o > 0.02) { p = toPx(dirt[i].x, dirt[i].y, dirt[i].z); o += '<div class="dkdirt" style="left:' + Math.round(p.x - sz / 2) + 'px;top:' + Math.round(p.y - sz * 0.4) + 'px;width:' + sz + 'px;height:' + Math.round(sz * 0.8) + 'px;opacity:' + dirt[i].o.toFixed(2) + '"></div>'; }
+        }
+      }
+      if (mood === 'lei' && !faceO && scene === '' && Math.abs(yaw) < 0.15) { p = toPx(-0.105, 1.462, 0.17); sz = Math.round(dw * 0.034); o += '<div class="dktear" style="left:' + Math.round(p.x - sz / 2) + 'px;top:' + Math.round(p.y) + 'px;width:' + sz + 'px;height:' + Math.round(sz * 1.5) + 'px"></div>'; }
+      ovEl.innerHTML = o;
+      comp();
+      draw();
+    }
+    function face(o) { faceO = o; render(); }
+    function hearts() { heartEl.innerHTML = '❤️ ' + S.hearts; }
+    function layout() {
+      W = area.clientWidth || 1024; H = area.clientHeight || 672;
+      sw = Math.round(Math.min(W * 0.44, H * 0.72));
+      dh = Math.min(H - 8, Math.floor((sw - 4) / 0.7)); dw = Math.round(dh * 0.7); pw = W - sw;
+      stage.style.width = sw + 'px'; panel.style.left = sw + 'px';
+      dollEl.style.left = Math.round((sw - dw) / 2) + 'px'; dollEl.style.top = (H - dh - 2) + 'px'; dollEl.style.width = dw + 'px'; dollEl.style.height = dh + 'px';
+      var r = Math.min(2, window.devicePixelRatio || 1);
+      cv.width = Math.round(dw * r); cv.height = Math.round(dh * r); cv.style.width = dw + 'px'; cv.style.height = dh + 'px';
+      bedEl.setAttribute('data-on', 'x');
+      $('dukkeTitle').style.display = W < 900 ? 'none' : '';
+    }
+    function showPanel(p) { pHelp.style.display = p === pHelp ? 'block' : 'none'; pWard.style.display = p === pWard ? 'block' : 'none'; pAct.style.display = p === pAct ? 'block' : 'none'; pUni.style.display = p === pUni ? 'block' : 'none'; }
+    function note(t) { showPanel(pHelp); pHelp.innerHTML = ''; pHelp.appendChild(el('div', 'dkask', t)).style.marginTop = '40px'; }
+    function stopAll() {
+      clearTimers(); stopTune();
+      if (stopAct) { stopAct(); stopAct = null; }
+      night.className = 'dknight'; fxEl.innerHTML = ''; dollEl.className = 'dkdoll'; yaw = 0;
+      var f = area.querySelectorAll('.dkfood'); for (var i = 0; i < f.length; i++) { f[i].parentNode.removeChild(f[i]); }
+    }
+    // henter modellen første gang spillet åpnes
+    function boot(cb) {
+      if (ready) { cb(); return; }
+      if (failed) { note(failed); return; }
+      note('Henter Sophie …');
+      function go() {
+        setTimeout(function () {
+          if (ready) { return; }
+          try { initGL(); parseModel(b64(window.__SOPHIE)); window.__SOPHIE = null; ready = true; }
+          catch (e) { failed = 'Denne enheten klarer ikke å vise Sophie.'; note(failed); dbg('sophie: ' + e); return; }
+          if (current === 'dukke') { cb(); }
+        }, 40);
+      }
+      if (window.__SOPHIE) { go(); return; }
+      var s = document.createElement('script');
+      s.src = 'sophie.js?v=12'; s.onload = go; s.onerror = function () { note('Fant ikke sophie.js'); };
+      document.getElementsByTagName('head')[0].appendChild(s);
+    }
+
+    /* ----- musikk ----- */
+    var NT = { c: 262, d: 294, e: 330, f: 349, g: 392, a: 440, b: 494, C: 523, D: 587, E: 659, F: 698, G: 784 };
+    var TUNES = [
+      { n: 'c e g e a g e - f a C a g e d - c e g e a g C - b g a f g e c -', d: 0.22, w: 'triangle', v: 0.16 },
+      { n: 'e - g C - g d - f a - f e - g C - E D - b g - -', d: 0.26, w: 'sine', v: 0.2 },
+      { n: 'C C g g a a g - e e g g d d c - C C g g a a g - f f e e d d c -', d: 0.2, w: 'square', v: 0.05 },
+      { n: 'c e g C e g C E g C E G E C g e d f a D f a D F a f d a g f e d', d: 0.15, w: 'triangle', v: 0.14 }
+    ];
+    var LULL = { n: 'e - g - e - c - d - f - e - - - e - g - C - a - g - e - d - c - - -', d: 0.42, w: 'sine', v: 0.12, soft: 1 };
+    function stopTune() { clearTimeout(tuneT); tuneT = null; }
+    function playTune(t) {
+      stopTune();
+      var ns = t.n.split(' '), i = 0;
+      (function step() {
+        var n = NT[ns[i % ns.length]];
+        if (n) { tone(n, t.d * 1.6, t.w, 0, t.v); }
+        if (!t.soft && i % 2 === 0) { tone(110, 0.07, 'square', 0, 0.035); }
+        i++; tuneT = setTimeout(step, t.d * 1000);
+      })();
+    }
+
+    /* ----- oppdrag: følelse -> hjelp -> aktivitet ----- */
+    var HEADG = ['Face', 'Eyes', 'Hair', 'Glasses', 'Body_VisibleParts', 'Base_TShirt'];
+    function miniFace(m, px) { var u = thumbs['face:' + m]; if (!u) { applyFace(m, null); u = snap('face:' + m, 0, 1.5, 0.3, HEADG); } return img(u, px, true); }
+    function card() {
+      var c = el('div', 'dkcard', '<span class="dkq">«' + M.sc[1] + '»</span>');
+      onTap(c, function () { say(M.sc[1]); });
+      return c;
+    }
+    // viser et spørsmål med svarknapper. Feil svar: knappen slås av, alle knappene hviler litt, og hjertet for dette steget er tapt.
+    function ask(qText, opts, onRight) {
+      showPanel(pHelp); pHelp.innerHTML = '';
+      var top = card(); pHelp.appendChild(top);
+      var q = el('div', 'dkask', qText); pHelp.appendChild(q);
+      var bx = el('div', 'dkopts'); pHelp.appendChild(bx);
+      var hint = el('div', 'dkhint', ''); pHelp.appendChild(hint);
+      var avail = H - 250, bh = Math.max(64, Math.min(104, Math.floor(avail / opts.length) - 14)), locked = false, done = false;
+      for (var i = 0; i < opts.length; i++) {
+        (function (o) {
+          var b = el('div', 'dkopt', '<span class="dkoi" style="width:' + (bh - 16) + 'px;height:' + (bh - 16) + 'px;font-size:' + Math.round(bh * 0.52) + 'px;line-height:' + (bh - 16) + 'px">' + o.icon(bh - 16) + '</span><span class="dkot">' + o.label + '</span>');
+          b.style.height = bh + 'px'; b.style.fontSize = Math.max(22, Math.min(32, Math.round(bh * 0.34))) + 'px';
+          bx.appendChild(b);
+          onTap(b, function () {
+            if (locked || done || b.className.indexOf('no') > -1) { return; }
+            if (o.ok) {
+              done = true; b.className = 'dkopt ok'; sfx.good(); hint.innerHTML = '';
+              onRight(o);
+              return;
+            }
+            b.className = 'dkopt no'; bounce(b, 'wobble'); sfx.soft();
+            hint.innerHTML = o.hint; say(o.hint);
+            M['h' + M.step] = false;
+            locked = true; bx.className = 'dkopts wait';
+            later(function () { locked = false; bx.className = 'dkopts'; }, 2600);
+          }, true);
+        })(opts[i]);
+      }
+    }
+    function startMission() {
+      stopAll();
+      if (!order || !order.length) { order = []; for (var i = 0; i < DK_SCEN.length; i++) { order.push(i); } shuffle(order); }
+      M = { sc: DK_SCEN[order.shift()], step: 1, h1: true, h2: true };
+      mode = 'hjelp'; scene = ''; faceO = null; mood = M.sc[0]; modes();
+      var f = M.sc[0], pool = [], k, opts = [];
+      for (k in DK_FEEL) { if (DK_FEEL.hasOwnProperty(k) && k !== f) { pool.push(k); } }
+      shuffle(pool); pool = pool.slice(0, 3); pool.push(f); shuffle(pool);
+      for (k = 0; k < pool.length; k++) {
+        (function (m) { opts.push({ ok: m === f, label: DK_FEEL[m], hint: DK_SAY.feil1, icon: function (px) { return miniFace(m, px); } }); })(pool[k]);
+      }
+      ask(DK_SAY.q1, opts, function () {
+        say('Ja, Sophie er ' + DK_FEEL[f].toLowerCase() + '.');
+        later(askHelp, 1900);
+      });
+      render();
+      say([M.sc[1], DK_SAY.q1]);
+    }
+    function askHelp() {
+      M.step = 2;
+      var ids = shuffle([M.sc[2], M.sc[3], M.sc[4]]), opts = [];
+      for (var i = 0; i < ids.length; i++) {
+        (function (id, idx) {
+          opts.push({ ok: idx === 2, label: DK_HELP[id][1], hint: idx === 3 ? DK_SAY.verre : DK_SAY.passer, icon: function () { return DK_HELP[id][0]; } });
+        })(ids[i], M.sc.indexOf(ids[i]));
+      }
+      ask(DK_SAY.q2, opts, function () { later(function () { startAct(M.sc[2]); }, 1100); });
+      say(DK_SAY.q2);
+    }
+    function actHead(id) {
+      showPanel(pAct); pAct.innerHTML = '';
+      var t = el('div', 'dkask', DK_HELP[id][2]); t.style.marginTop = '18px'; pAct.appendChild(t);
+      var bx = el('div', 'dkact'); pAct.appendChild(bx);
+      say(DK_HELP[id][2]);
+      return bx;
+    }
+    function startAct(id) { stopAll(); faceO = null; ACT[id](actHead(id), finish); }
+    function finish() {
+      stopAll();
+      var before = S.hearts, gain = (M.h1 ? 1 : 0) + (M.h2 ? 1 : 0), i, news = [];
+      S.hearts += gain; S.n++; save(); hearts();
+      for (i = 0; i < LOCKS.length; i++) { if (need(LOCKS[i]) > before && need(LOCKS[i]) <= S.hearts) { news.push(LOCKS[i]); } }
+      scene = ''; mood = 'glad'; faceO = null; bounce(dollEl, 'dkgig'); bounce(compEl, 'dkgig');
+      showPanel(pHelp); pHelp.innerHTML = '';
+      var h = '';
+      for (i = 0; i < 2; i++) { h += '<span style="opacity:' + (i < gain ? 1 : 0.2) + '">❤️</span>'; }
+      pHelp.appendChild(el('div', 'dkask', DK_SAY.bedre)).style.marginTop = '26px';
+      pHelp.appendChild(el('div', 'dkwon', h));
+      var line = [DK_SAY.bedre];
+      if (news.length) {
+        var nb = el('div', 'dknew', '');
+        for (i = 0; i < news.length; i++) { var t = el('div', 'dkit', thumbOf(news[i], 98)); t.style.position = 'static'; t.style.display = 'inline-block'; t.style.width = t.style.height = '110px'; t.style.padding = '6px'; t.style.margin = '0 8px'; nb.appendChild(t); }
+        pHelp.appendChild(nb); pHelp.appendChild(el('div', 'dkhint', DK_SAY.nytt)); line.push(DK_SAY.nytt);
+      } else if (gain === 0) { pHelp.appendChild(el('div', 'dkhint', DK_SAY.tenk)); line.push(DK_SAY.tenk); }
+      render();
+      if (gain) { sfx.good(); party(); }
+      var row = el('div', 'dkrow');
+      var b1 = el('div', 'dkbtn', 'Neste ➡️'), b2 = el('div', 'dkbtn alt', '👗 Klesskap');
+      row.appendChild(b1); row.appendChild(b2); pHelp.appendChild(row);
+      onTap(b1, function () { sfx.tap(); startMission(); }, true);
+      onTap(b2, function () { sfx.tap(); setMode('skap'); }, true);
+      say(line);
+    }
+
+    /* ----- aktivitetene ----- */
+    var ACT = {};
+    // pust og klem: hold fingeren nede. Slipper du for tidlig, går det tilbake.
+    function hold(bx, done, breaths) {
+      var size = Math.max(150, Math.min(300, Math.min(pw - 60, H - 300)));
+      var wrap = el('div', 'dkholdw'); wrap.style.width = wrap.style.height = size + 'px';
+      var ball = el('div', breaths ? 'dkball' : 'dkball heart', breaths ? '' : '❤️'); ball.style.fontSize = Math.round(size * 0.5) + 'px'; ball.style.lineHeight = size + 'px';
+      var lab = el('div', 'dkholdt', ''); wrap.appendChild(ball); bx.appendChild(wrap); bx.appendChild(lab);
+      var n = breaths || 1, T = breaths ? 3.6 : 4, count = 0, v = 0, down = false, phase = 'in', fin = false, txt = '';
+      function label(t) { if (t !== txt) { txt = t; lab.innerHTML = t; } }
+      function set(d) { if (d === down) { return; } down = d; if (!breaths) { face(d ? { eyes: 'happy', mouth: 'glad' } : null); } else { face(d && phase === 'in' ? { mouth: 'open' } : null); } }
+      pointer(wrap, function (x, y, ph) { if (ph === 'start') { set(true); } if (ph === 'end') { set(false); } });
+      label(breaths ? DK_SAY.inn + ' · 1 av ' + n : 'Hold …');
+      stopAct = loop(function (dt) {
+        if (fin) { return; }
+        if (phase === 'in') {
+          v = down ? Math.min(1, v + dt / T) : Math.max(0, v - dt / 1.2);
+          if (v >= 1) {
+            if (!breaths) { fin = true; var hp = toPx(0, 1.85, 0); burstAt(stage, hp.x, hp.y + 40, '❤️'); sfx.good(); later(done, 900); return; }
+            phase = 'out'; tone(660, 0.3, 'sine', 0, 0.12); label(DK_SAY.ut);
+          }
+        } else if (!down) {
+          v = Math.max(0, v - dt / T);
+          if (v <= 0) {
+            count++; tone(440, 0.3, 'sine', 0, 0.12);
+            if (count >= n) { fin = true; later(done, 600); return; }
+            phase = 'in'; label(DK_SAY.inn + ' · ' + (count + 1) + ' av ' + n);
+          }
+        }
+        var sc = (0.42 + 0.58 * v).toFixed(3), tr = 'scale(' + sc + ')';
+        ball.style.webkitTransform = tr; ball.style.transform = tr;
+      });
+    }
+    ACT.pust = function (bx, done) { hold(bx, done, 3); };
+    ACT.klem = function (bx, done) { hold(bx, done, 0); };
+    ACT.tell = function (bx, done) {
+      var grid = el('div', 'dknums'), cells = [], next = 1, ready2 = false, i;
+      var size = Math.max(60, Math.min(112, Math.floor(Math.min((pw - 50) / 5, (H - 260) / 2)) - 14));
+      grid.style.width = ((size + 14) * 5) + 'px';
+      function light() { ready2 = true; cells[next - 1].className = 'dknum lit'; }
+      for (i = 1; i <= 10; i++) {
+        (function (n) {
+          var c = el('div', 'dknum', String(n));
+          c.style.width = c.style.height = size + 'px'; c.style.lineHeight = size + 'px'; c.style.fontSize = Math.round(size * 0.5) + 'px';
+          grid.appendChild(c); cells.push(c);
+          onTap(c, function () {
+            if (n !== next || !ready2) { bounce(c, 'wobble'); tone(200, 0.08, 'sine', 0, 0.08); return; }
+            ready2 = false; c.className = 'dknum done'; say(NUM[n]); next++;
+            if (n === 5) { mood = 'urolig'; render(); }
+            if (next > 10) { later(done, 1200); return; }
+            later(light, 1100);
+          }, true);
+        })(i);
+      }
+      bx.appendChild(grid);
+      later(light, 1600);
+    };
+    ACT.mat = function (bx, done) {
+      var foods = ['🍎', '🍌', '🍓', '🍐', '🍇', '🍉'], eaten = 0, fs = Math.max(70, Math.min(120, Math.floor(Math.min((pw - 40) / 3, (H - 240) / 2)) - 20)), i;
+      function near(it) { var m = toPx(0, 1.405, 0.17); return Math.abs(it.x + fs / 2 - m.x) < fs * 1.1 && Math.abs(it.y + fs / 2 - m.y) < fs * 1.1; }
+      for (i = 0; i < foods.length; i++) {
+        (function (e, idx) {
+          var d = el('div', 'dkfood', e); d.style.fontSize = fs + 'px'; d.style.width = d.style.height = fs + 'px'; d.style.lineHeight = fs + 'px';
+          var hx = sw + (pw - (fs + 24) * 3) / 2 + (idx % 3) * (fs + 24) + 12, hy = 170 + Math.floor(idx / 3) * (fs + 26);
+          var it = { x: hx, y: hy, ox: 0, oy: 0, gone: false, near: false };
+          place(d, hx, hy); area.appendChild(d);
+          draggable(d, area, {
+            start: function (x, y) { it.ox = x - it.x; it.oy = y - it.y; d.style.zIndex = '60'; tone(500, 0.06, 'sine', 0, 0.1); },
+            move: function (x, y) {
+              if (it.gone) { return; }
+              it.x = x - it.ox; it.y = y - it.oy; place(d, it.x, it.y);
+              var nr = near(it);
+              if (nr !== it.near) { it.near = nr; face(nr ? { mouth: 'open' } : null); }
+            },
+            end: function (x, y) {
+              if (it.gone) { return; }
+              d.style.zIndex = '';
+              if (typeof x === 'number') { it.x = x - it.ox; it.y = y - it.oy; }
+              it.near = near(it);
+              if (it.near && eaten < 3) {
+                it.gone = true; it.near = false; d.style.display = 'none'; eaten++; sfx.pop();
+                var k = 0;
+                (function chew() { face({ mouth: k % 2 ? 'open' : 'chew' }); k++; if (k < 6) { later(chew, 170); } else { if (eaten >= 2) { mood = 'glad'; } face(null); } })();
+                if (eaten === 1) { say('Nam nam!'); }
+                if (eaten >= 3) { later(done, 1500); }
+                return;
+              }
+              it.near = false; it.x = hx; it.y = hy; place(d, hx, hy); face(null);
+            }
+          });
+        })(foods[i], i);
+      }
+    };
+    function bigTile(bx, html, size) {
+      var t = el('div', 'dktile', html); t.style.width = t.style.height = size + 'px'; t.style.lineHeight = size + 'px'; t.style.fontSize = Math.round(size * 0.6) + 'px';
+      bx.appendChild(t); return t;
+    }
+    function bar(bx) { var b = el('div', 'dkbar', '<div></div>'); bx.appendChild(b); return b.firstChild; }
+    ACT.sove = function (bx, done) {
+      scene = 'sove'; teddy = false; render();
+      var size = Math.max(100, Math.min(170, Math.floor((pw - 80) / 3)));
+      var moon = bigTile(bx, '🌙', size), bear = bigTile(bx, '🐻', size), sun = bigTile(bx, '🌞', size), fill2 = bar(bx), asleep = false, rested = false, t = 0;
+      sun.style.opacity = '0.25';
+      onTap(bear, function () { bounce(bear); sfx.pop(); teddy = !teddy; render(); }, true);
+      onTap(moon, function () {
+        if (asleep || rested) { return; }
+        asleep = true; bounce(moon); night.className = 'dknight on'; face({ eyes: 'closed', mouth: 'chew' }); say(DK_SAY.natt); playTune(LULL);
+        (function zz() { if (!asleep) { return; } var p = toPx(0.16, 1.82, 0), z = el('div', 'dkzz', 'Z'); place(z, p.x, p.y); fxEl.appendChild(z); later(function () { if (z.parentNode) { z.parentNode.removeChild(z); } }, 2400); later(zz, 1100); })();
+        stopAct = loop(function (dt) {
+          if (!asleep) { return; }
+          t += dt; fill2.style.width = Math.min(100, t / 7 * 100) + '%';
+          if (t >= 7 && !rested) { rested = true; sun.style.opacity = '1'; bounce(sun); sfx.tap(); }
+        });
+      }, true);
+      onTap(sun, function () {
+        if (!rested || !asleep) { bounce(sun, 'wobble'); return; }
+        asleep = false; stopTune(); night.className = 'dknight'; mood = 'glad'; face(null); say(DK_SAY.morgen); later(done, 1500);
+      }, true);
+    };
+    ACT.bad = function (bx, done) {
+      dirt = [{ x: -0.13, y: 1.43, z: 0.15 }, { x: 0.12, y: 1.36, z: 0.14 }, { x: 0.05, y: 1.02, z: 0.12 }, { x: -0.27, y: 0.95, z: 0.04 }, { x: 0.29, y: 0.72, z: 0.03 }, { x: -0.09, y: 0.46, z: 0.08 }];
+      for (var i = 0; i < dirt.length; i++) { dirt[i].o = 0.9; }
+      scene = 'bad'; render();
+      var size = Math.max(110, Math.min(180, Math.floor((pw - 70) / 2)));
+      var soapI = svg(R(14, 34, 52, 34, '#ff9ecb', 14, '#e06aa6') + CI(30, 24, 9, '#fff', '#bfe3ff') + CI(50, 16, 6, '#fff', '#bfe3ff') + CI(62, 28, 5, '#fff', '#bfe3ff'), [0, 0, 80, 80], size * 0.7, size * 0.7);
+      var showI = svg(P('M22 14 L58 14 L68 36 L12 36 Z', '#9fb4c7') + LN('M22 46 L18 62', '#4db8e8', 4) + LN('M40 46 L40 66', '#4db8e8', 4) + LN('M58 46 L62 62', '#4db8e8', 4), [0, 0, 80, 80], size * 0.7, size * 0.7);
+      var tSoap = bigTile(bx, soapI, size), tShow = bigTile(bx, showI, size), tool = 'sape', bubs = [], last = 0, fin = false, told = false, reach = dw * 0.11;
+      function pick() { tSoap.className = 'dktile' + (tool === 'sape' ? ' on' : ''); tShow.className = 'dktile' + (tool === 'dusj' ? ' on' : ''); }
+      pick();
+      onTap(tSoap, function () { sfx.tap(); tool = 'sape'; pick(); }, true);
+      onTap(tShow, function () { sfx.tap(); tool = 'dusj'; pick(); }, true);
+      function clean() { for (var k = 0; k < dirt.length; k++) { if (dirt[k].o > 0.02) { return false; } } return true; }
+      ACT.bad.rub = function (x, y) {
+        if (fin || now() - last < 55) { return; }
+        last = now();
+        var k, ch = false, b, p;
+        if (tool === 'sape') {
+          for (k = 0; k < dirt.length; k++) { p = toPx(dirt[k].x, dirt[k].y, dirt[k].z); if (dirt[k].o > 0.02 && Math.abs(p.x - x) < reach && Math.abs(p.y - y) < reach) { dirt[k].o -= 0.16; ch = true; } }
+          if (bubs.length < 46) {
+            b = el('div', 'dkbub', ''); var s = 22 + rnd(26); b.style.width = b.style.height = s + 'px'; place(b, x - s / 2 + rnd(30) - 15, y - s / 2 + rnd(30) - 15);
+            fxEl.appendChild(b); bubs.push({ el: b, x: x, y: y }); tone(700 + rnd(500), 0.05, 'sine', 0, 0.05);
+          }
+          if (ch) { render(); }
+          if (clean() && !told) { told = true; tool = 'dusj'; pick(); bounce(tShow); say(DK_SAY.dusj); }
+        } else {
+          var d = el('div', 'dkdrop', ''); place(d, x + rnd(40) - 20, y - 60); fxEl.appendChild(d);
+          later(function () { if (d.parentNode) { d.parentNode.removeChild(d); } }, 520);
+          for (k = bubs.length - 1; k >= 0; k--) { if (Math.abs(bubs[k].x - x) < 60 && Math.abs(bubs[k].y - y) < 80) { fxEl.removeChild(bubs[k].el); bubs.splice(k, 1); } }
+          tone(1200 + rnd(600), 0.04, 'sine', 0, 0.03);
+          if (clean() && bubs.length === 0) { fin = true; mood = 'glad'; face(null); var sp = toPx(0, 1.3, 0); burstAt(stage, sp.x, sp.y, '✨'); later(done, 1300); }
+        }
+      };
+    };
+    ACT.dans = function (bx, done) {
+      scene = 'dans'; render();
+      var size = Math.max(100, Math.min(160, Math.floor((pw - 90) / 2))), icons = ['🎵', '🎶', '🎻', '🎉'], tiles = [], cur = -1, t = 0, fin = false, beat = 0, i;
+      for (i = 0; i < 4; i++) {
+        (function (k) {
+          var tl = bigTile(bx, icons[k], size); tiles.push(tl);
+          onTap(tl, function () {
+            if (fin) { return; }
+            cur = k; for (var j = 0; j < 4; j++) { tiles[j].className = 'dktile' + (j === k ? ' on' : ''); }
+            yaw = 0; dollEl.className = k === 2 ? 'dkdoll' : 'dkdoll dka' + k; playTune(TUNES[k]); mood = 'glad'; face({ eyes: 'happy', mouth: 'open' });
+          }, true);
+        })(i);
+      }
+      var f2 = bar(bx);
+      stopAct = loop(function (dt) {
+        if (cur < 0 || fin) { return; }
+        t += dt; beat += dt; f2.style.width = Math.min(100, t / 8 * 100) + '%';
+        if (cur === 2) { yaw += dt * 3.6; draw(); }   // snurrer rundt i 3D
+        if (beat > 0.7) { beat = 0; burstAt(stage, 30 + rnd(Math.max(40, sw - 60)), 40 + rnd(Math.round(H * 0.5)), ['⭐', '✨', '🎵'][rnd(3)]); }
+        if (t >= 8) { fin = true; stopTune(); dollEl.className = 'dkdoll'; yaw = 0; face(null); later(done, 500); }
+      });
+    };
+    // fingeren på scenen: vaske i vaske-aktiviteten, snu Sophie rundt i klesskapet
+    var dragX = 0, dragMoved = 0;
+    pointer(stage, function (x, y, ph) {
+      if (scene === 'bad') { if (ph !== 'end' && ACT.bad.rub) { ACT.bad.rub(x, y); } return; }
+      if (mode !== 'skap' || !ready) { return; }
+      if (ph === 'start') { dragX = x; dragMoved = 0; return; }
+      if (ph === 'move') { dragMoved += Math.abs(x - dragX); yaw += (x - dragX) * 0.012; dragX = x; render(); return; }
+      if (dragMoved < 8) { var p = toPx(0, 1.85, 0); if (Math.abs(x - p.x) < dw * 0.3) { yaw = 0; render(); bounce(dollEl, 'dkgig'); sfx.good(); say(DK_SAY.fin); burstAt(stage, p.x, p.y + 30, '✨'); } }
+    });
+
+    /* ----- klesskapet: farger på klærne Sophie har, jakke av og på, og steder ----- */
+    var TABS = ['jakke', 'topp', 'bukse', 'sko', 'sted'];
+    function gcam(g) {
+      var gr = GARM[g].groups, b = [9, 9, -9, -9], i, q;
+      for (i = 0; i < gr.length; i++) { q = bbox[gr[i]]; if (q) { b[0] = Math.min(b[0], q[0]); b[1] = Math.min(b[1], q[1]); b[2] = Math.max(b[2], q[2]); b[3] = Math.max(b[3], q[3]); } }
+      return { cx: (b[0] + b[2]) / 2, cy: (b[1] + b[3]) / 2, hw: Math.max(b[2] - b[0], b[3] - b[1]) / 2 * 1.12 };
+    }
+    function thumbOf(key, px) {
+      var p = key.split(':'), g = p[0], c, o = {};
+      if (g === 'sted') { return svg(bgInner(p[1]), [0, 0, 400, 600], px, px, 'xMidYMid slice'); }
+      if (g === 'venn') { return uhead(p[1], px); }
+      if (UOPT[g]) { return svg(udeco(g, p[1]), [0, 0, 100, 100], px, px); }
+      c = gcam(g); o[g] = (p[1] === 'orig' || p[1] === 'av') ? null : p[1];
+      var u = snap('g:' + g + ':' + (o[g] || 'orig'), c.cx, c.cy, c.hw, GARM[g].groups, o);
+      if (p[1] === 'av') { return '<div style="opacity:.3">' + img(u, px) + '</div><div class="dklock" style="bottom:auto;top:30%;font-size:' + Math.round(px * 0.4) + 'px">✖️</div>'; }
+      return img(u, px);
+    }
+    function tabList(t) {
+      var out = [], i;
+      if (t === 'sted') { for (i = 0; i < BGS.length; i++) { out.push('sted:' + BGS[i]); } return out; }
+      out.push(t + ':orig');
+      if (t === 'jakke') { out.push('jakke:av'); }
+      for (i = 0; i < COLS.length; i++) { out.push(t + ':' + COLS[i]); }
+      return out;
+    }
+    function isOn(key) {
+      var p = key.split(':'), g = p[0];
+      if (g === 'sted') { return S.bg === p[1]; }
+      if (g === 'jakke' && !S.jakke) { return p[1] === 'av'; }
+      return (S.col[g] || 'orig') === p[1];
+    }
+    function wear(key) {
+      var p = key.split(':'), g = p[0];
+      if (g === 'sted') { S.bg = p[1]; }
+      else if (p[1] === 'av') { S.jakke = false; }
+      else { if (g === 'jakke') { S.jakke = true; } S.col[g] = p[1] === 'orig' ? null : p[1]; }
+      save();
+    }
+    function ward() {
+      showPanel(pWard); pWard.innerHTML = '';
+      var tw = Math.min(110, Math.floor((H - 8) / TABS.length)), i;
+      for (i = 0; i < TABS.length; i++) {
+        (function (t, idx) {
+          var b = el('div', 'dktab' + (t === tab ? ' on' : ''), thumbOf(t === 'sted' ? 'sted:' + S.bg : t + ':' + (S.col[t] || 'orig'), tw - 22));
+          b.style.width = b.style.height = (tw - 10) + 'px'; b.style.left = '6px'; b.style.top = (4 + idx * tw) + 'px';
+          pWard.appendChild(b);
+          onTap(b, function () { sfx.tap(); tab = t; ward(); }, true);
+        })(TABS[i], i);
+      }
+      var list = tabList(tab), gx = tw + 8, gw = pw - gx - 8, gh = H - 8, n = list.length, best = 0, cols = 1, c, rows, s;
+      for (c = 1; c <= 4; c++) { rows = Math.ceil(n / c); s = Math.floor(Math.min(gw / c, gh / rows)); if (s > best) { best = s; cols = c; } }
+      best = Math.min(best, 190); rows = Math.ceil(n / cols);
+      var x0 = gx + (gw - cols * best) / 2, y0 = 4 + (gh - rows * best) / 2;
+      for (i = 0; i < n; i++) {
+        (function (key, idx) {
+          var ok = open(key), t = el('div', 'dkit' + (isOn(key) ? ' on' : '') + (ok ? '' : ' lock'), thumbOf(key, best - 26) + (ok ? '' : '<div class="dklock">❤️ ' + need(key) + '</div>'));
+          t.style.width = t.style.height = (best - 14) + 'px'; t.style.padding = '6px';
+          place(t, x0 + (idx % cols) * best + 7, y0 + Math.floor(idx / cols) * best + 7);
+          pWard.appendChild(t);
+          onTap(t, function () {
+            if (!ok) { bounce(t, 'wobble'); sfx.soft(); say(DK_SAY.las); return; }
+            sfx.pop(); wear(key); bounce(dollEl, 'dkgig'); ward();
+          }, true);
+        })(list[i], i);
+      }
+      render();
+    }
+    onTap(btnRnd, function () {
+      sfx.pop(); bounce(btnRnd);
+      for (var k = 0; k < GKEYS.length; k++) { var l = tabList(GKEYS[k]), o = [], i; for (i = 0; i < l.length; i++) { if (open(l[i]) && l[i] !== 'jakke:av') { o.push(l[i]); } } wear(o[rnd(o.length)]); }
+      S.jakke = rnd(4) > 0; save(); bounce(dollEl, 'dkgig'); ward();
+    }, true);
+    // tilbake til Sophie slik hun er laget
+    onTap(btnClr, function () { sfx.soft(); bounce(btnClr); S.jakke = true; S.col = { jakke: null, topp: null, bukse: null, sko: null }; yaw = 0; save(); ward(); }, true);
+
+    /* ----- vennene: enhjørningene Lumi og Tindra (bildene ligger i mappen enhjorning) ----- */
+    var UIMG = { lumi: [365, 380], tindra: [372, 365] };
+    // hvor pynten sitter på sidebildet, i prosent: pledd [x, y, bredde, høyde], sløyfe [x, y], manpynt [x, y]
+    var UPOS = { lumi: { upledd: [42, 45, 21, 24], usloyfe: [62, 46], upynt: [39, 22] }, tindra: { upledd: [41, 44, 21, 24], usloyfe: [61, 44], upynt: [38, 21] } };
+    function uhead(name, px) {
+      return '<span style="display:block;width:' + px + 'px;height:' + px + 'px;border-radius:50%;background:#fef3e8 url(enhjorning/' + name + '-foran.png) no-repeat 50% 9%;background-size:118% auto;-webkit-background-size:118% auto"></span>';
+    }
+    function udeco(kind, v) {
+      if (kind === 'upledd') { return P('M8 14 Q50 2 92 14 L97 80 Q84 92 72 82 Q61 94 50 84 Q39 94 28 82 Q16 92 3 80 Z', v) + STAR(30, 40, 9, '#fff') + STAR(62, 54, 11, '#fff') + STAR(42, 66, 6, '#fff'); }
+      if (kind === 'usloyfe') { return P('M50 50 L12 24 Q4 50 12 76 Z', v) + P('M50 50 L88 24 Q96 50 88 76 Z', v) + P('M44 56 L34 94 L50 80 Z', v) + P('M56 56 L66 94 L50 80 Z', v) + CI(50, 50, 13, shade(v, -0.18)); }
+      if (v === 'stjerne') { return STAR(50, 52, 44, '#ffd23d') + STAR(50, 52, 22, '#fff3b0'); }
+      if (v === 'hjerte') { return HEART(50, 52, 36, '#ff5c7a'); }
+      if (v === 'krone') { return P('M12 82 L8 30 L30 52 L50 18 L70 52 L92 30 L88 82 Z', '#ffd23d', '#e0a800') + CI(30, 68, 6, '#ff5c7a') + CI(50, 66, 7, '#3d8bff') + CI(70, 68, 6, '#3cc76b'); }
+      var s = '', i, a;
+      for (i = 0; i < 5; i++) { a = i * Math.PI * 2 / 5 - Math.PI / 2; s += CI((50 + Math.cos(a) * 26).toFixed(1), (50 + Math.sin(a) * 26).toFixed(1), 21, '#ff9ecb', '#f070ad'); }
+      return s + CI(50, 50, 15, '#ffe27a', '#e6b800');
+    }
+    function comp() {
+      var w = Math.round(sw * 0.25), h = Math.round(w * 1.62), show = ready && mode !== 'venn' && scene === '';
+      compEl.style.display = show ? 'block' : 'none';
+      if (!show) { return; }
+      compEl.style.width = w + 'px'; compEl.style.height = h + 'px'; compEl.style.right = '8px'; compEl.style.bottom = (mode === 'skap' ? 88 : 10) + 'px';
+      if (compEl.getAttribute('data-v') !== S.venn + w) { compEl.setAttribute('data-v', S.venn + w); compEl.innerHTML = '<img src="enhjorning/' + S.venn + '-foran.png" width="' + w + '" height="' + h + '" style="display:block"><div class="dkufade"></div>'; }
+    }
+    var utab = 'borste', ucard = null, ubrush = 0, ulast = null, uspark = 0, ubar = null;
+    function uni() {
+      showPanel(pUni); pUni.innerHTML = '';
+      var names = ['lumi', 'tindra'], top = el('div', 'dkurow'), i, hs = Math.max(64, Math.min(92, Math.round(H * 0.13)));
+      for (i = 0; i < names.length; i++) {
+        (function (nm) {
+          var ok = nm === 'lumi' || open('venn:' + nm), b = el('div', 'dkuhead' + (S.venn === nm ? ' on' : '') + (ok ? '' : ' lock'), uhead(nm, hs) + (ok ? '' : '<div class="dklock" style="bottom:2px">❤️ ' + need('venn:' + nm) + '</div>'));
+          top.appendChild(b);
+          onTap(b, function () {
+            if (!ok) { bounce(b, 'wobble'); sfx.soft(); say(DK_SAY.las); return; }
+            sfx.pop(); S.venn = nm; save(); ubrush = 0; say(DK_SAY[nm]); uni();
+          }, true);
+        })(names[i]);
+      }
+      pUni.appendChild(top);
+      var q = UIMG[S.venn], ts = Math.max(60, Math.min(92, Math.round(H * 0.125))), ch = Math.max(180, H - hs - ts * 2 - 96), cw = Math.round(ch * q[0] / q[1]), o = '', k, v, ps, sz;
+      if (cw > pw - 40) { cw = pw - 40; ch = Math.round(cw * q[1] / q[0]); }
+      ucard = el('div', 'dkucard'); ucard.style.width = cw + 'px'; ucard.style.height = ch + 'px';
+      o = '<img src="enhjorning/' + S.venn + '-side.png" width="' + cw + '" height="' + ch + '" style="display:block"><div class="dkufade"></div>';
+      for (k = 0; k < UKEYS.length; k++) {
+        v = S.uni[S.venn][UKEYS[k]]; ps = UPOS[S.venn][UKEYS[k]];
+        if (!v) { continue; }
+        if (UKEYS[k] === 'upledd') { o += '<div style="position:absolute;left:' + ps[0] + '%;top:' + ps[1] + '%;width:' + ps[2] + '%;height:' + ps[3] + '%">' + svg(udeco('upledd', v), [0, 0, 100, 100], '100%', '100%', 'none') + '</div>'; }
+        else { sz = Math.round(cw * (UKEYS[k] === 'usloyfe' ? 0.15 : 0.13)); o += '<div style="position:absolute;left:' + ps[0] + '%;top:' + ps[1] + '%;margin:-' + (sz / 2) + 'px 0 0 -' + (sz / 2) + 'px">' + svg(udeco(UKEYS[k], v), [0, 0, 100, 100], sz, sz) + '</div>'; }
+      }
+      ucard.innerHTML = o; pUni.appendChild(ucard);
+      pointer(ucard, function (x, y, ph) {
+        if (utab !== 'borste') { return; }
+        if (ph === 'start' || !ulast) { ulast = [x, y]; return; }
+        if (ph === 'end') { ulast = null; return; }
+        ubrush += (Math.abs(x - ulast[0]) + Math.abs(y - ulast[1])) / (cw * 7); ulast = [x, y];
+        if (now() - uspark > 160) { uspark = now(); burstAt(ucard, x, y, '✨'); tone(900 + rnd(500), 0.05, 'sine', 0, 0.04); }
+        if (ubar) { ubar.style.width = Math.min(100, ubrush * 100) + '%'; }
+        if (ubrush >= 1) { ubrush = 0; ulast = null; bounce(ucard, 'dkgig'); sfx.good(); say(DK_SAY.myk); burstAt(ucard, cw / 2, ch / 2, '❤️'); }
+      });
+      var tabs = el('div', 'dkurow'), tl = ['borste'].concat(UKEYS);
+      for (i = 0; i < tl.length; i++) {
+        (function (t) {
+          var ic = t === 'borste' ? svg(R(18, 40, 64, 26, '#ff9ecb', 12, '#e06aa6') + R(34, 62, 10, 26, '#e06aa6', 5) + LN('M26 40 L26 22 M38 40 L38 18 M50 40 L50 16 M62 40 L62 18 M74 40 L74 22', '#b07a45', 6), [0, 0, 100, 100], ts - 16, ts - 16) : svg(udeco(t, S.uni[S.venn][t] || UOPT[t][0]), [0, 0, 100, 100], ts - 16, ts - 16);
+          var b = el('div', 'dkutab' + (t === utab ? ' on' : ''), ic); b.style.width = b.style.height = ts + 'px';
+          tabs.appendChild(b);
+          onTap(b, function () { sfx.tap(); utab = t; uni(); }, true);
+        })(tl[i]);
+      }
+      pUni.appendChild(tabs);
+      var row = el('div', 'dkurow'); ubar = null;
+      if (utab === 'borste') { var bb = el('div', 'dkbar', '<div></div>'); bb.style.marginTop = '10px'; row.appendChild(bb); ubar = bb.firstChild; ubar.style.width = Math.min(100, ubrush * 100) + '%'; }
+      else {
+        for (i = 0; i < UOPT[utab].length; i++) {
+          (function (val) {
+            var key = utab + ':' + val, ok = open(key), on = S.uni[S.venn][utab] === val;
+            var b = el('div', 'dkutab' + (on ? ' sel' : '') + (ok ? '' : ' lock'), svg(udeco(utab, val), [0, 0, 100, 100], ts - 16, ts - 16) + (ok ? '' : '<div class="dklock" style="bottom:2px">❤️ ' + need(key) + '</div>'));
+            b.style.width = b.style.height = ts + 'px'; row.appendChild(b);
+            onTap(b, function () {
+              if (!ok) { bounce(b, 'wobble'); sfx.soft(); say(DK_SAY.las); return; }
+              sfx.pop(); S.uni[S.venn][utab] = on ? null : val; save(); uni(); bounce(ucard, 'dkgig');
+            }, true);
+          })(UOPT[utab][i]);
+        }
+      }
+      pUni.appendChild(row);
+      mUni.innerHTML = uhead(S.venn, 72);
+      render();
+    }
+
+    function modes() {
+      mUni.className = 'dkmode' + (mode === 'venn' ? ' on' : ''); if (!mUni.firstChild) { mUni.innerHTML = uhead(S.venn, 72); }
+      mHelp.className = 'dkmode' + (mode === 'hjelp' ? ' on' : ''); mWard.className = 'dkmode' + (mode === 'skap' ? ' on' : '');
+      btnRnd.style.display = btnClr.style.display = mode === 'skap' ? 'block' : 'none';
+    }
+    function setMode(m) {
+      if (!ready) { return; }
+      if (m === 'hjelp') { startMission(); return; }
+      stopAll(); scene = ''; mood = 'glad'; faceO = null;
+      if (m === 'venn') { mode = 'venn'; modes(); uni(); say(DK_SAY.venn); return; }
+      mode = 'skap'; modes(); ward(); say(DK_SAY.skap);
+    }
+    onTap(mHelp, function () { if (mode === 'hjelp') { return; } sfx.tap(); setMode('hjelp'); }, true);
+    onTap(mWard, function () { if (mode === 'skap') { return; } sfx.tap(); setMode('skap'); }, true);
+    onTap(mUni, function () { if (mode === 'venn') { return; } sfx.tap(); setMode('venn'); }, true);
+    function blink() {
+      clearTimeout(blinkT);
+      blinkT = setTimeout(function () {
+        if (current === 'dukke' && ready && !faceO) { faceO = { eyes: 'closed' }; render(); setTimeout(function () { if (faceO && faceO.eyes === 'closed' && !faceO.mouth) { faceO = null; render(); } }, 150); }
+        blink();
+      }, 3200 + rnd(2000));
+    }
+    window.addEventListener('resize', function () { if (current === 'dukke') { layout(); thumbs = {}; render(); if (mode === 'skap' && ready) { ward(); } if (mode === 'venn' && ready) { uni(); } } }, false);
+    starters.dukke = function () { layout(); hearts(); modes(); bgEl.setAttribute('data-bg', ''); boot(function () { startMission(); blink(); }); };
+    stoppers.dukke = function () { stopAll(); clearTimeout(blinkT); };
+  })();
+
   /* ---------- every phrase the games can say (used to make voice clips) ---------- */
   window.__phrases = function () {
     var out = [], seen = {};
     function add(t) { if (t && !seen[t]) { seen[t] = 1; out.push(t); } }
     var i, k;
+    window.__dukkePhrases().forEach(add);
     for (k in INFO) { if (INFO.hasOwnProperty(k)) { add(INFO[k][1]); } }
     for (i = 0; i < GROUPS.length; i++) { add(GROUPS[i].t); }
     for (i = 0; i < ANIMALS.length; i++) { add(ANIMALS[i][1] + ' sier ' + ANIMALS[i][2] + '!'); }

@@ -1,0 +1,10 @@
+# bare selve spillet skal ligge i repoet (det er offentlig)
+.DS_Store
+.lag-lyd.log
+.lag-lyd.done
+lyd/.stemme
+lyd/.tmp-*
+*.command
+setninger.txt
+uttale-liste.txt
+uttale-ny.txt
