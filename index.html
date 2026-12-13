@@ -242,6 +242,9 @@ canvas{-webkit-transition:opacity .6s;transition:opacity .6s}
 .dkutab.on{background:#ffd23d}
 .dkuhead.lock span,.dkutab.lock svg{opacity:.35}
 .dkmode span{margin:0}
+.dkrug{position:absolute;border-radius:50%;background:#fdf1e4}
+.dkface{position:absolute}
+.dkit.lock span{opacity:.35}
 .dkdirt{position:absolute;border-radius:50%;background:#7a4b22}
 .dktear{position:absolute;background:#6cc5ff;border-radius:50% 50% 50% 50%/35% 35% 65% 65%}
 .dkdoll canvas{display:block}
@@ -269,7 +272,7 @@ canvas{-webkit-transition:opacity .6s;transition:opacity .6s}
 <body>
 <div id="home" class="screen on">
   <div class="hero">🌈 Lekeplassen</div>
-  <div style="position:absolute;right:10px;bottom:6px;font-size:12px;color:#c9bfa9">v12</div>
+  <div style="position:absolute;right:10px;bottom:6px;font-size:12px;color:#c9bfa9">v13</div>
   <div class="tiles wrap" id="tiles"></div>
 </div>
 <div id="fx"></div>
@@ -3313,7 +3316,7 @@ var EMO_COLS = 11, EMO_ROWS = 11, EMO_LIST = ['\u23f0', '\u2601\ufe0f', '\u2614'
   /* ======================================================================
      Sophie: les følelsen, velg det som hjelper, og tjen hjerter til klesskapet.
      Hjerter gis bare for riktig valg på første forsøk, så det lønner seg å tenke først.
-     Dukken er 3D-modellen i sophie.js (GLB som tekst) og vises med WebGL uten bibliotek.
+     Sophie er de godkjente tegningene i mappen sophie. Ansiktsuttrykkene tegnes oppå bildet.
      ====================================================================== */
   var DK_FEEL = { glad: 'Glad', lei: 'Lei seg', sint: 'Sint', redd: 'Redd', sliten: 'Sliten', urolig: 'Urolig' };
   var DK_HELP = {
@@ -3430,49 +3433,35 @@ var EMO_COLS = 11, EMO_ROWS = 11, EMO_LIST = ['\u23f0', '\u2601\ufe0f', '\u2614'
 
     /* ----- lagret tilstand ----- */
     var KEY = 'lekeplassen.sophie';
-    var COLS = ['#ff5c7a', '#3d8bff', '#3cc76b', '#ffd23d', '#a45cff', '#ff7fc8', '#20b8b0', '#ff9a2e', '#ffffff', '#4a4a63'];
-    var S = { jakke: true, col: { jakke: null, topp: null, bukse: null, sko: null }, bg: 'rom', hearts: 0, n: 0, venn: 'lumi', uni: { lumi: {}, tindra: {} } };
+    var S = { antrekk: 'hverdag', bg: 'rom', hearts: 0, n: 0, venn: 'lumi', uni: { lumi: {}, tindra: {} } };
     try {
       var saved = JSON.parse(window.localStorage.getItem(KEY) || 'null');
       if (saved && typeof saved === 'object') { for (var sk in S) { if (S.hasOwnProperty(sk) && saved.hasOwnProperty(sk)) { S[sk] = saved[sk]; } } }
     } catch (e) {}
-    if (!S.col || typeof S.col !== 'object') { S.col = {}; }
     if (!S.uni || typeof S.uni !== 'object' || !S.uni.lumi || !S.uni.tindra) { S.uni = { lumi: {}, tindra: {} }; }
     if (S.venn !== 'tindra') { S.venn = 'lumi'; }
     function save() { try { window.localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
-    // plaggene: hvilke deler av modellen de er, og hvilke materialer som får ny farge (det første er hovedfargen)
-    var GARM = {
-      jakke: { groups: ['Garment_Jacket'], tint: ['Denim blue', 'Denim folded edge', 'Denim seam blue'] },
-      topp: { groups: ['Base_TShirt'], tint: ['Cream cotton T shirt'] },
-      bukse: { groups: ['Garment_Trousers'], tint: ['Dusty rose trousers', 'Trouser seam'] },
-      sko: { groups: ['Shoe_Right', 'Shoe_Left'], tint: ['Ivory sneakers'] }
-    };
-    var GKEYS = ['jakke', 'topp', 'bukse', 'sko'];
-    // rekkefølgen ting låses opp i: én ny ting for hvert andre hjerte. Originalfargen og de tre første fargene er alltid åpne.
+    // de fire godkjente antrekkene. f = hvor mye ansiktet er forskjøvet i bildet i forhold til hverdagsbildet
+    var FIG = { hverdag: { w: 315, h: 760, f: [0, 0] }, skole: { w: 315, h: 759, f: [0, 0] }, regn: { w: 316, h: 761, f: [0, 0] }, aktivitet: { w: 324, h: 760, f: [0, 0] } };
+    var FKEYS = ['hverdag', 'skole', 'regn', 'aktivitet'];
+    if (!FIG[S.antrekk]) { S.antrekk = 'hverdag'; }
     // enhjørningene Lumi og Tindra: pledd, sløyfe og manpynt. Det første av hvert er alltid åpent.
     var UOPT = {
       upledd: ['#c9a8ff', '#9ee0c5', '#ff9ecb', '#ffd86b', '#8fc9ff'],
       usloyfe: ['#ff7fc8', '#a45cff', '#3d8bff', '#ffd23d'],
       upynt: ['blomst', 'stjerne', 'hjerte', 'krone']
     };
-    var UKEYS = ['upledd', 'usloyfe', 'upynt'], UQ = [];
-    (function () { for (var j = 1; j < 5; j++) { for (var k = 0; k < UKEYS.length; k++) { if (UOPT[UKEYS[k]][j]) { UQ.push(UKEYS[k] + ':' + UOPT[UKEYS[k]][j]); } } } })();
-    var LOCKS = ['venn:tindra'];
-    (function () {
-      for (var i = 3; i < COLS.length; i++) {
-        if (UQ.length) { LOCKS.push(UQ.shift()); }
-        for (var k = 0; k < GKEYS.length; k++) { LOCKS.push(GKEYS[k] + ':' + COLS[i]); }
-        if (UQ.length) { LOCKS.push(UQ.shift()); }
-        if (i === 3) { LOCKS.push('sted:park'); } if (i === 5) { LOCKS.push('sted:strand'); } if (i === 7) { LOCKS.push('sted:slott'); }
-      }
-    })();
-    function need(key) { var i = LOCKS.indexOf(key); return i < 0 ? 0 : (i + 1) * 2; }
+    var UKEYS = ['upledd', 'usloyfe', 'upynt'];
+    // rekkefølgen ting låses opp i. De tre første koster ett hjerte hver, resten to.
+    var LOCKS = ['venn:tindra', 'antrekk:skole', 'upledd:#9ee0c5', 'sted:park', 'usloyfe:#a45cff', 'antrekk:regn', 'upynt:stjerne', 'upledd:#ff9ecb', 'sted:strand',
+      'usloyfe:#3d8bff', 'antrekk:aktivitet', 'upynt:hjerte', 'upledd:#ffd86b', 'sted:slott', 'usloyfe:#ffd23d', 'upynt:krone', 'upledd:#8fc9ff'];
+    function need(key) { var i = LOCKS.indexOf(key); return i < 0 ? 0 : (i < 3 ? i + 1 : 3 + (i - 2) * 2); }
     function open(key) { return S.hearts >= need(key); }
 
     /* ----- skjermen ----- */
-    var stage = el('div', 'dkstage'), bgEl = el('div', 'dkbg'), bedEl = el('div', 'dkfx'), dollEl = el('div', 'dkdoll'), compEl = el('div', 'dkcomp'), ovEl = el('div', 'dkfx'), night = el('div', 'dknight'), fxEl = el('div', 'dkfx');
+    var stage = el('div', 'dkstage'), bgEl = el('div', 'dkbg'), bedEl = el('div', 'dkfx'), rugEl = el('div', 'dkrug'), dollEl = el('div', 'dkdoll'), compEl = el('div', 'dkcomp'), ovEl = el('div', 'dkfx'), night = el('div', 'dknight'), fxEl = el('div', 'dkfx');
     var panel = el('div', 'dkpanel'), pHelp = fill(el('div')), pWard = fill(el('div')), pAct = fill(el('div')), pUni = fill(el('div'));
-    stage.appendChild(bgEl); stage.appendChild(bedEl); stage.appendChild(dollEl); stage.appendChild(compEl); stage.appendChild(ovEl); stage.appendChild(night); stage.appendChild(fxEl);
+    stage.appendChild(bgEl); stage.appendChild(bedEl); stage.appendChild(rugEl); stage.appendChild(dollEl); stage.appendChild(compEl); stage.appendChild(ovEl); stage.appendChild(night); stage.appendChild(fxEl);
     panel.appendChild(pHelp); panel.appendChild(pWard); panel.appendChild(pAct); panel.appendChild(pUni);
     area.appendChild(stage); area.appendChild(panel);
     var btnRnd = el('div', 'dkround l', '🔀'), btnClr = el('div', 'dkround r', '🔁');
@@ -3482,199 +3471,102 @@ var EMO_COLS = 11, EMO_ROWS = 11, EMO_LIST = ['\u23f0', '\u2601\ufe0f', '\u2614'
     right.appendChild(heartEl); right.appendChild(mHelp); right.appendChild(mWard); right.appendChild(mUni);
 
     var W = 1024, H = 672, sw = 450, dw = 0, dh = 0, pw = 0;
-    var mode = 'hjelp', mood = 'glad', faceO = null, scene = '', tab = 'jakke';
+    var mode = 'hjelp', mood = 'glad', faceO = null, scene = '', tab = 'antrekk';
     var M = null, order = null, stopAct = null, timers = [], blinkT = null, tuneT = null, dirt = null, teddy = false;
     function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
     function clearTimers() { for (var i = 0; i < timers.length; i++) { clearTimeout(timers[i]); } timers = []; }
 
-    /* ----- Sophie i 3D ----- */
-    var cv = document.createElement('canvas'), gl = null, loc = {}, parts = [], ready = false, failed = '', yaw = 0, hidden = {}, faceSig = '';
-    var FOV = 24 * Math.PI / 180, TAN = Math.tan(FOV / 2), CAMY = 0.9, CAMH = 0.985, bbox = {}, thumbs = {}, snapC = document.createElement('canvas');
-    cv.style.display = 'block'; dollEl.appendChild(cv);
-    function srgb(v) { return Math.pow(Math.max(0, Math.min(1, v)), 1 / 2.2); }
-    function hexRgb(h) { var n = parseInt(h.slice(1), 16); return [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]; }
-    function lum(c) { return 0.3 * c[0] + 0.6 * c[1] + 0.1 * c[2]; }
-    function initGL() {
-      var o = { alpha: true, antialias: true, depth: true };
-      gl = cv.getContext('webgl', o) || cv.getContext('experimental-webgl', o);
-      if (!gl) { throw new Error('no webgl'); }
-      function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { throw new Error('shader ' + gl.getShaderInfoLog(s)); } return s; }
-      var pr = gl.createProgram();
-      gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec3 aP;attribute vec3 aN;attribute vec3 aC;uniform mat4 uMVP;uniform vec3 uR0;uniform vec3 uR2;varying vec3 vN;varying vec3 vC;' +
-        'void main(){vN=vec3(dot(uR0,aN),aN.y,dot(uR2,aN));vC=aC;gl_Position=uMVP*vec4(aP,1.0);}'));
-      gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, 'precision mediump float;varying vec3 vN;varying vec3 vC;uniform vec3 uCol;' +
-        'void main(){vec3 n=normalize(vN);if(!gl_FrontFacing){n=-n;}float d=dot(n,normalize(vec3(0.35,0.5,0.8)));float l=0.66+0.36*d;float rim=pow(1.0-abs(n.z),3.0)*0.10;' +
-        'gl_FragColor=vec4(uCol*vC*l+rim,1.0);}'));
-      gl.bindAttribLocation(pr, 0, 'aP'); gl.bindAttribLocation(pr, 1, 'aN'); gl.bindAttribLocation(pr, 2, 'aC');
-      gl.linkProgram(pr);
-      if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { throw new Error('link'); }
-      gl.useProgram(pr);
-      loc.mvp = gl.getUniformLocation(pr, 'uMVP'); loc.r0 = gl.getUniformLocation(pr, 'uR0'); loc.r2 = gl.getUniformLocation(pr, 'uR2'); loc.col = gl.getUniformLocation(pr, 'uCol');
-      gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
-      gl.enableVertexAttribArray(0); gl.enableVertexAttribArray(1);
-    }
-    function b64(s) { var bin = window.atob(s), n = bin.length, u = new Uint8Array(n), i; for (i = 0; i < n; i++) { u[i] = bin.charCodeAt(i); } return u.buffer; }
-    function parseModel(buf) {
-      var dv = new DataView(buf), jl = dv.getUint32(12, true), u8 = new Uint8Array(buf, 20, jl), s = '', i;
-      for (i = 0; i < jl; i++) { s += String.fromCharCode(u8[i]); }
-      var js = JSON.parse(decodeURIComponent(escape(s))), bin = 20 + jl + 8;
-      function arr(ai, T, size) {
-        var a = js.accessors[ai], bv = js.bufferViews[a.bufferView], off = bin + (bv.byteOffset || 0) + (a.byteOffset || 0);
-        var n = a.count * (a.type === 'VEC3' ? 3 : (a.type === 'VEC2' ? 2 : (a.type === 'VEC4' ? 4 : 1)));
-        return off % size === 0 ? new T(buf, off, n) : new T(buf.slice(off, off + n * size));
-      }
-      function vbo(target, data, dyn) { var b = gl.createBuffer(); gl.bindBuffer(target, b); gl.bufferData(target, data, dyn ? gl.DYNAMIC_DRAW : gl.STATIC_DRAW); return b; }
-      function add(mesh, group, t) {
-        for (var q = 0; q < mesh.primitives.length; q++) {
-          var pr = mesh.primitives[q], mat = js.materials[pr.material] || {}, bc = (mat.pbrMetallicRoughness || {}).baseColorFactor || [1, 1, 1, 1];
-          var src = arr(pr.attributes.POSITION, Float32Array, 4), pos = new Float32Array(src.length), k, name = mat.name || '';
-          var bb = bbox[group] || (bbox[group] = [9, 9, -9, -9]);
-          for (k = 0; k < src.length; k += 3) {
-            pos[k] = src[k] + t[0]; pos[k + 1] = src[k + 1] + t[1]; pos[k + 2] = src[k + 2] + t[2];
-            if (pos[k] < bb[0]) { bb[0] = pos[k]; } if (pos[k] > bb[2]) { bb[2] = pos[k]; } if (pos[k + 1] < bb[1]) { bb[1] = pos[k + 1]; } if (pos[k + 1] > bb[3]) { bb[3] = pos[k + 1]; }
-          }
-          var p = { group: group, mat: name, col: [srgb(bc[0]), srgb(bc[1]), srgb(bc[2])], n: 0, g: null, f: 0, face: null, hide: false, cb: null };
-          if (group === 'Face') { p.face = name === 'Honey hair locks' ? 'brow' : (name === 'Soft rose lips' ? 'lips' : (name === 'Ivory smile' ? 'teeth' : (name === 'Smile interior' ? 'inner' : null))); }
-          if (group === 'Eyes') { p.face = name.indexOf('Skin') === 0 ? 'lid' : (name === 'Pupils' ? 'pupil' : 'eye'); }
-          if (p.face) { p.orig = pos; p.pos = new Float32Array(pos.length); p.pos.set(pos); }
-          p.vb = vbo(gl.ARRAY_BUFFER, pos, !!p.face);
-          p.nb = vbo(gl.ARRAY_BUFFER, arr(pr.attributes.NORMAL, Float32Array, 4));
-          if (pr.attributes.COLOR_0 !== undefined) {
-            var ca = js.accessors[pr.attributes.COLOR_0], cs = arr(pr.attributes.COLOR_0, Float32Array, 4), st = ca.type === 'VEC4' ? 4 : 3, cc = new Float32Array(ca.count * 3);
-            for (k = 0; k < ca.count; k++) { cc[k * 3] = srgb(cs[k * st]); cc[k * 3 + 1] = srgb(cs[k * st + 1]); cc[k * 3 + 2] = srgb(cs[k * st + 2]); }
-            p.cb = vbo(gl.ARRAY_BUFFER, cc);
-          }
-          var idx = arr(pr.indices, Uint16Array, 2);
-          p.ib = vbo(gl.ELEMENT_ARRAY_BUFFER, idx); p.n = idx.length;
-          parts.push(p);
-        }
-      }
-      function walk(ni, group, t) {
-        var n = js.nodes[ni], tr = n.translation || [0, 0, 0], tt = [t[0] + tr[0], t[1] + tr[1], t[2] + tr[2]], k;
-        if (n.mesh !== undefined) { add(js.meshes[n.mesh], group, tt); }
-        if (n.children) { for (k = 0; k < n.children.length; k++) { walk(n.children[k], group, tt); } }
-      }
-      var roots = js.scenes[js.scene || 0].nodes;
-      for (i = 0; i < roots.length; i++) { walk(roots[i], js.nodes[roots[i]].name || '', [0, 0, 0]); }
-      // hvor mye lysere eller mørkere hver fargbar del er enn plaggets hovedfarge
-      for (var g in GARM) {
-        if (!GARM.hasOwnProperty(g)) { continue; }
-        var main = null, j;
-        for (j = 0; j < parts.length; j++) { if (GARM[g].groups.indexOf(parts[j].group) > -1 && parts[j].mat === GARM[g].tint[0]) { main = parts[j]; break; } }
-        for (j = 0; j < parts.length; j++) {
-          if (GARM[g].groups.indexOf(parts[j].group) > -1) { parts[j].g = g; if (main && GARM[g].tint.indexOf(parts[j].mat) > -1) { parts[j].f = lum(parts[j].col) / Math.max(0.05, lum(main.col)); } }
-        }
-      }
-    }
-    function mul(a, b) { var o = [], i, j, k, s; for (i = 0; i < 4; i++) { for (j = 0; j < 4; j++) { s = 0; for (k = 0; k < 4; k++) { s += a[k * 4 + j] * b[i * 4 + k]; } o[i * 4 + j] = s; } } return o; }
-    // cam: { cx, cy, h (halv høyde i meter), yaw, col (fargevalg), only (grupper) }
-    function drawScene(cam) {
-      var dist = cam.h / TAN, asp = cv.width / cv.height, t = 1 / TAN, n = Math.max(0.1, dist - 1.6), f = dist + 1.6, c = Math.cos(cam.yaw || 0), s = Math.sin(cam.yaw || 0), i, p, col, over = cam.col || S.col;
-      var pm = [t / asp, 0, 0, 0, 0, t, 0, 0, 0, 0, (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0];
-      var mv = [c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, -cam.cx, -cam.cy, -dist, 1];
-      gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      gl.uniformMatrix4fv(loc.mvp, false, new Float32Array(mul(pm, mv)));
-      gl.uniform3f(loc.r0, c, 0, s); gl.uniform3f(loc.r2, -s, 0, c);
-      for (i = 0; i < parts.length; i++) {
-        p = parts[i];
-        if (p.hide || (cam.only ? cam.only.indexOf(p.group) < 0 : hidden[p.group])) { continue; }
-        col = p.col;
-        if (p.g && p.f && over[p.g]) { col = hexRgb(over[p.g]); col = [Math.min(1, col[0] * p.f), Math.min(1, col[1] * p.f), Math.min(1, col[2] * p.f)]; }
-        gl.uniform3f(loc.col, col[0], col[1], col[2]);
-        gl.bindBuffer(gl.ARRAY_BUFFER, p.vb); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
-        gl.bindBuffer(gl.ARRAY_BUFFER, p.nb); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 0, 0);
-        if (p.cb) { gl.enableVertexAttribArray(2); gl.bindBuffer(gl.ARRAY_BUFFER, p.cb); gl.vertexAttribPointer(2, 3, gl.FLOAT, false, 0, 0); }
-        else { gl.disableVertexAttribArray(2); gl.vertexAttrib3f(2, 1, 1, 1); }
-        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, p.ib);
-        gl.drawElements(gl.TRIANGLES, p.n, gl.UNSIGNED_SHORT, 0);
-      }
-    }
-    function draw() { if (ready) { drawScene({ cx: 0, cy: CAMY, h: CAMH, yaw: yaw }); } }
-    // et lite bilde (kvadrat) av en del av Sophie, til knapper. hw = halv bredde i meter.
-    function snap(key, cx, cy, hw, only, col) {
-      if (thumbs[key]) { return thumbs[key]; }
-      drawScene({ cx: cx, cy: cy, h: hw * cv.height / cv.width, yaw: 0, only: only, col: col });
-      snapC.width = snapC.height = 176;
-      var g = snapC.getContext('2d'), u = '';
-      g.clearRect(0, 0, 176, 176); g.drawImage(cv, 0, (cv.height - cv.width) / 2, cv.width, cv.width, 0, 0, 176, 176);
-      try { u = snapC.toDataURL('image/png'); } catch (e) {}
-      thumbs[key] = u; return u;
-    }
-    function img(u, px, round) { return '<img src="' + u + '" width="' + px + '" height="' + px + '" style="display:block' + (round ? ';border-radius:50%;background:#fff3e0' : '') + '">'; }
-    // ansiktsuttrykk lages ved å flytte på øyenbryn, munn og øyne som allerede finnes i modellen
-    // b = øyenbryn [venstre vinkel, høyre vinkel, opp/ned], m = munn [bredde, høyde (minus = sur munn)], e = øyne (høyde), p = pupiller
+    /* ----- Sophie: bildet av antrekket, med ansiktsuttrykket tegnet oppå ----- */
+    var figImg = document.createElement('img'), faceEl = el('div', 'dkface'), ready = false, faceSig = '', iw = 0, ih = 0, ix = 0, iy = 0;
+    figImg.style.cssText = 'position:absolute;display:block'; dollEl.appendChild(figImg); dollEl.appendChild(faceEl);
+    (function () { for (var i = 0; i < FKEYS.length; i++) { var im = new Image(); im.src = 'sophie/' + FKEYS[i] + '.png'; } })();
+    // øyenbryn [vinkel venstre, vinkel høyre, opp/ned], munn, øyelokk (0 = åpne øyne, 1 = lukket)
     var FACES = {
-      glad: { b: [0, 0, 0], m: [1, 1], e: 1 },
-      lei: { b: [0.42, 0.42, -0.004], m: [0.85, -0.5], e: 0.85 },
-      sint: { b: [-0.5, -0.5, -0.014], m: [0.8, -0.6], e: 0.78 },
-      redd: { b: [0.2, 0.2, 0.02], m: [0.4, -1.3], e: 1.12, p: 0.7 },
-      sliten: { b: [0.12, 0.12, -0.008], m: [0.5, -0.25], e: 0.42 },
-      urolig: { b: [0.36, -0.14, 0.006], m: [0.8, 0.14], e: 1 }
+      lei: { b: [-20, 20, 1], m: 'sur', lid: 0.18, tear: 1 },
+      sint: { b: [34, -34, 4], m: 'sint', lid: 0.22 },
+      redd: { b: [-12, 12, -6], m: 'o', lid: 0 },
+      sliten: { b: [10, -10, 2], m: 'flat', lid: 0.52 },
+      urolig: { b: [-22, 6, -2], m: 'skjev', lid: 0 }
     };
-    function applyFace(m, o) {
-      o = o || {};
-      var F = FACES[m] || FACES.glad, ey = o.eyes === 'closed' ? 0.08 : (o.eyes === 'happy' ? 0.14 : F.e), pu = o.eyes ? 1 : (F.p || 1);
-      var mo = o.mouth === 'open' ? [0.7, 1.7] : (o.mouth === 'chew' ? [0.6, 0.5] : (o.mouth === 'glad' || o.eyes === 'happy' ? [1, 1] : F.m)), br = o.eyes === 'happy' ? FACES.glad.b : F.b;
-      var sig = [ey, pu, mo[0], mo[1], br[0], br[1], br[2]].join(','), i, k, p, a, d, x, y, sd, cx, c, s;
-      if (sig === faceSig) { return; }
-      faceSig = sig;
-      for (i = 0; i < parts.length; i++) {
-        p = parts[i];
-        if (!p.face) { continue; }
-        a = p.orig; d = p.pos;
-        for (k = 0; k < a.length; k += 3) {
-          x = a[k]; y = a[k + 1];
-          if (p.face === 'brow') {
-            sd = x < 0 ? -1 : 1; cx = sd * 0.0855; c = Math.cos(sd < 0 ? br[0] : -br[1]); s = Math.sin(sd < 0 ? br[0] : -br[1]);
-            d[k] = cx + (x - cx) * c - (y - 1.604) * s; d[k + 1] = 1.604 + (x - cx) * s + (y - 1.604) * c + br[2];
-          } else if (p.face === 'lips' || p.face === 'teeth' || p.face === 'inner') {
-            d[k] = x * mo[0]; d[k + 1] = 1.405 + (y - 1.405) * mo[1];
-          } else {
-            if (p.face === 'pupil') { cx = x < 0 ? -0.085 : 0.085; x = cx + (x - cx) * pu; y = 1.532 + (y - 1.532) * pu; }
-            d[k] = x; d[k + 1] = 1.532 + (y - 1.532) * ey;
-          }
-        }
-        gl.bindBuffer(gl.ARRAY_BUFFER, p.vb); gl.bufferData(gl.ARRAY_BUFFER, d, gl.DYNAMIC_DRAW);
-        if (p.face === 'teeth') { p.hide = mo[1] < 0.9; }
+    var SKIN = '#fdb98a', LIDC = '#fbbd92', INKC = '#4a2f22', BROWC = '#d08a52', LIPC = '#b5463a';
+    function lid(cx, cy, rx, ry, f, sleep) {
+      if (f >= 0.98) {
+        return EL(cx, cy, rx + 1, ry + 1, LIDC) + (sleep ? LN('M' + (cx - rx * 0.75) + ' ' + (cy + 2) + ' Q' + cx + ' ' + (cy + 11) + ' ' + (cx + rx * 0.75) + ' ' + (cy + 2), INKC, 2.6) :
+          LN('M' + (cx - rx * 0.75) + ' ' + (cy + 5) + ' Q' + cx + ' ' + (cy - 8) + ' ' + (cx + rx * 0.75) + ' ' + (cy + 5), INKC, 2.6));
       }
+      var yl = cy - ry + 2 * ry * f, t = (yl - cy) / ry, xw = rx * Math.sqrt(Math.max(0, 1 - t * t));
+      return '<path d="M' + (cx - xw).toFixed(1) + ' ' + yl.toFixed(1) + ' A' + rx + ' ' + ry + ' 0 ' + (f > 0.5 ? 1 : 0) + ' 1 ' + (cx + xw).toFixed(1) + ' ' + yl.toFixed(1) + ' Z" fill="' + LIDC + '"/>' +
+        LN('M' + (cx - xw * 0.9).toFixed(1) + ' ' + yl.toFixed(1) + ' Q' + cx + ' ' + (yl + 2).toFixed(1) + ' ' + (cx + xw * 0.9).toFixed(1) + ' ' + yl.toFixed(1), INKC, 2.2);
     }
-    // fra et punkt på Sophie (meter) til piksler på scenen
-    function toPx(x, y, z) {
-      var c = Math.cos(yaw), s = Math.sin(yaw), dist = CAMH / TAN, xr = c * x + s * z, zr = -s * x + c * z, w = dist - zr;
-      return { x: dollEl.offsetLeft + (0.5 + 0.5 * xr / (TAN * (dw / dh)) / w) * dw, y: dollEl.offsetTop + (0.5 - 0.5 * (y - CAMY) / TAN / w) * dh };
+    function brow(cx, cy, a, dy, sd) {
+      return '<g transform="translate(' + cx + ' ' + (cy + dy) + ') rotate(' + a + ')">' + LN('M-17 ' + (2.5 * sd) + ' Q0 -3 17 ' + (-2.5 * sd), BROWC, 5.5) + '</g>';
     }
+    // alt tegnes i koordinatene til hverdagsbildet (øynene ved 120 og 197, munnen ved 162)
+    function faceParts(m, o) {
+      o = o || {};
+      var F = FACES[m] || null, s = '', mo = o.mouth || (o.eyes === 'happy' ? 'glad' : (F ? F.m : '')), ld = o.eyes === 'closed' || o.eyes === 'happy' ? 1 : (F ? F.lid : 0);
+      var br = (F && o.eyes !== 'happy' && o.eyes !== 'closed') ? F.b : null;
+      if (br) {
+        s += '<g transform="rotate(-14 118.5 108)">' + EL(118.5, 108, 27, 10, 'url(#dkskinb)') + '</g><g transform="rotate(13 203.5 107.5)">' + EL(203.5, 107.5, 27, 10, 'url(#dkskinb)') + '</g>';
+        s += brow(118.5, 108, -14 + br[0], br[2], 1) + brow(203.5, 107.5, 13 + br[1], br[2], -1);
+      }
+      if (ld > 0) { s += lid(120.5, 150, 20.5, 15.5, ld, o.eyes === 'closed') + lid(204, 149, 20.5, 15.5, ld, o.eyes === 'closed'); }
+      if (mo && mo !== 'glad') {
+        s += EL(162.5, 199, 33, 14, 'url(#dkskin)');
+        if (mo === 'sur') { s += LN('M144 204 Q162.5 190 181 204', LIPC, 3.2); }
+        else if (mo === 'sint') { s += LN('M143 203 L150 198 L175 198 L182 203', LIPC, 3.6); }
+        else if (mo === 'o') { s += EL(162.5, 200, 7, 9, '#7a2a22', LIPC); }
+        else if (mo === 'flat') { s += LN('M151 200 L174 200', LIPC, 3.2); }
+        else if (mo === 'skjev') { s += LN('M146 199 Q154 194 162 199 Q170 204 179 199', LIPC, 3.2); }
+        else if (mo === 'open') { s += EL(162.5, 200, 13, 10, '#7a2a22', LIPC) + EL(162.5, 205, 7, 4, '#e8807a'); }
+        else if (mo === 'chew') { s += EL(162.5, 200, 7, 4.5, '#7a2a22', LIPC); }
+      }
+      if (F && F.tear && !o.eyes && !o.mouth) { s += '<path d="M106 170 Q100 182 106 186 Q112 182 106 170 Z" fill="#6cc5ff" stroke="#3d9be0" stroke-width="1"/>'; }
+      return s;
+    }
+    function grad(id, c, at) { return '<radialGradient id="' + id + '"><stop offset="' + at + '" stop-color="' + c + '"/><stop offset="1" stop-color="' + c + '" stop-opacity="0"/></radialGradient>'; }
+    var DEFS = '<defs>' + grad('dkskin', SKIN, 0.6) + grad('dkskinb', '#fcc092', 0.78) + '</defs>';
+    function faceSvgFor(name, m, o) { var f = FIG[name].f; return DEFS + '<g transform="translate(' + f[0] + ' ' + f[1] + ')">' + faceParts(m, o) + '</g>'; }
+    // fra et punkt i bildet til piksler på scenen
+    function toPx(x, y) { var q = FIG[S.antrekk]; return { x: dollEl.offsetLeft + ix + x * iw / q.w, y: dollEl.offsetTop + iy + y * ih / q.h }; }
     function box(inner) { return '<div style="position:absolute;left:' + dollEl.offsetLeft + 'px;top:' + dollEl.offsetTop + 'px">' + svg(inner, [0, 0, 420, 600], dw, dh) + '</div>'; }
     function render() {
       if (!ready) { return; }
-      var bg = scene === 'bad' ? 'bad' : (scene === 'sove' ? 'sove' : (scene === 'dans' ? 'disco' : (mode === 'venn' ? 'eng' : S.bg))), o = '', i, a, p, sz;
+      var bg = scene === 'bad' ? 'bad' : (scene === 'sove' ? 'sove' : (scene === 'dans' ? 'disco' : (mode === 'venn' ? 'eng' : S.bg))), o = '', i, a, p, sz, q = FIG[S.antrekk], sig;
       if (bgEl.getAttribute('data-bg') !== bg) { bgEl.setAttribute('data-bg', bg); bgEl.innerHTML = svg(bgInner(bg), [0, 0, 400, 600], '100%', '100%', 'xMidYMax slice'); }
-      hidden = {};
-      if (!S.jakke || scene === 'sove') { hidden.Garment_Jacket = 1; }
-      if (scene === 'sove') { hidden.Glasses = 1; }
-      applyFace(mood, faceO);
+      ih = Math.round(dh * 0.955); iw = Math.round(ih * q.w / q.h); ix = Math.round((dw - iw) / 2); iy = dh - ih - 4;
+      sig = S.antrekk + iw;
+      if (figImg.getAttribute('data-s') !== sig) {
+        figImg.setAttribute('data-s', sig); figImg.src = 'sophie/' + S.antrekk + '.png'; figImg.width = iw; figImg.height = ih; figImg.style.left = ix + 'px'; figImg.style.top = iy + 'px';
+        faceEl.style.left = ix + 'px'; faceEl.style.top = iy + 'px'; faceSig = '';
+      }
+      sig = S.antrekk + '|' + mood + '|' + (faceO ? (faceO.eyes || '') + '/' + (faceO.mouth || '') : '') + '|' + iw;
+      if (sig !== faceSig) { faceSig = sig; faceEl.innerHTML = svg(faceSvgFor(S.antrekk, mood, faceO), [0, 0, q.w, q.h], iw, ih); }
+      // et lyst teppe under føttene
+      rugEl.style.display = scene === 'sove' ? 'none' : 'block';
+      p = toPx(q.w / 2, q.h - 22); sz = Math.round(iw * 1.24);
+      rugEl.style.width = sz + 'px'; rugEl.style.height = Math.round(ih * 0.085) + 'px'; rugEl.style.left = Math.round(p.x - sz / 2) + 'px'; rugEl.style.top = Math.round(p.y - ih * 0.04) + 'px';
       a = scene === 'sove' ? '1' : '';
       if (bedEl.getAttribute('data-on') !== a) {
         bedEl.setAttribute('data-on', a);
-        bedEl.innerHTML = a ? box(R(10, 0, 400, 60, '#b9824f', 24) + R(20, 22, 380, 574, '#fffaf0', 34, '#eadfc8') + R(100, 12, 220, 196, '#e3efff', 44, '#c5d8f5')) : '';
+        bedEl.innerHTML = a ? box(R(10, 0, 400, 60, '#b9824f', 24) + R(20, 22, 380, 574, '#fffaf0', 34, '#eadfc8') + R(86, 10, 248, 222, '#e3efff', 44, '#c5d8f5')) : '';
       }
       if (scene === 'sove') {
         var b = '';
-        if (teddy) { b += CI(312, 196, 11, '#b07a45') + CI(350, 196, 11, '#b07a45') + CI(331, 214, 24, '#b07a45', '#8f6033') + CI(331, 223, 10, '#e9cfa6') + CI(322, 210, 3, '#3a2a22') + CI(340, 210, 3, '#3a2a22') + EL(331, 258, 22, 28, '#b07a45'); }
-        b += P('M20 250 Q210 226 400 250 L400 562 Q400 596 366 596 L54 596 Q20 596 20 562 Z', '#c9a8ff', '#a988e6') + P('M20 250 Q210 226 400 250 L400 286 Q210 262 20 286 Z', '#ffffff', '#e2d4ff');
-        a = [[80, 350], [170, 420], [290, 370], [340, 470], [110, 510], [240, 510]];
+        if (teddy) { b += CI(322, 206, 11, '#b07a45') + CI(360, 206, 11, '#b07a45') + CI(341, 224, 24, '#b07a45', '#8f6033') + CI(341, 233, 10, '#e9cfa6') + CI(332, 220, 3, '#3a2a22') + CI(350, 220, 3, '#3a2a22') + EL(341, 266, 22, 28, '#b07a45'); }
+        b += P('M20 262 Q210 238 400 262 L400 562 Q400 596 366 596 L54 596 Q20 596 20 562 Z', '#c9a8ff', '#a988e6') + P('M20 262 Q210 238 400 262 L400 298 Q210 274 20 298 Z', '#ffffff', '#e2d4ff');
+        a = [[80, 360], [170, 430], [290, 380], [340, 480], [110, 520], [240, 520]];
         for (i = 0; i < a.length; i++) { b += STAR(a[i][0], a[i][1], 14, '#ffe27a'); }
         o += box(b);
       }
       if (scene === 'bad' && dirt) {
-        sz = Math.round(dw * 0.085);
+        sz = Math.round(iw * 0.15);
         for (i = 0; i < dirt.length; i++) {
-          if (dirt[i].o > 0.02) { p = toPx(dirt[i].x, dirt[i].y, dirt[i].z); o += '<div class="dkdirt" style="left:' + Math.round(p.x - sz / 2) + 'px;top:' + Math.round(p.y - sz * 0.4) + 'px;width:' + sz + 'px;height:' + Math.round(sz * 0.8) + 'px;opacity:' + dirt[i].o.toFixed(2) + '"></div>'; }
+          if (dirt[i].o > 0.02) { p = toPx(dirt[i].x, dirt[i].y); o += '<div class="dkdirt" style="left:' + Math.round(p.x - sz / 2) + 'px;top:' + Math.round(p.y - sz * 0.4) + 'px;width:' + sz + 'px;height:' + Math.round(sz * 0.8) + 'px;opacity:' + dirt[i].o.toFixed(2) + '"></div>'; }
         }
       }
-      if (mood === 'lei' && !faceO && scene === '' && Math.abs(yaw) < 0.15) { p = toPx(-0.105, 1.462, 0.17); sz = Math.round(dw * 0.034); o += '<div class="dktear" style="left:' + Math.round(p.x - sz / 2) + 'px;top:' + Math.round(p.y) + 'px;width:' + sz + 'px;height:' + Math.round(sz * 1.5) + 'px"></div>'; }
       ovEl.innerHTML = o;
       comp();
-      draw();
     }
     function face(o) { faceO = o; render(); }
     function hearts() { heartEl.innerHTML = '❤️ ' + S.hearts; }
@@ -3684,8 +3576,7 @@ var EMO_COLS = 11, EMO_ROWS = 11, EMO_LIST = ['\u23f0', '\u2601\ufe0f', '\u2614'
       dh = Math.min(H - 8, Math.floor((sw - 4) / 0.7)); dw = Math.round(dh * 0.7); pw = W - sw;
       stage.style.width = sw + 'px'; panel.style.left = sw + 'px';
       dollEl.style.left = Math.round((sw - dw) / 2) + 'px'; dollEl.style.top = (H - dh - 2) + 'px'; dollEl.style.width = dw + 'px'; dollEl.style.height = dh + 'px';
-      var r = Math.min(2, window.devicePixelRatio || 1);
-      cv.width = Math.round(dw * r); cv.height = Math.round(dh * r); cv.style.width = dw + 'px'; cv.style.height = dh + 'px';
+      figImg.setAttribute('data-s', '');
       bedEl.setAttribute('data-on', 'x');
       $('dukkeTitle').style.display = W < 900 ? 'none' : '';
     }
@@ -3694,28 +3585,9 @@ var EMO_COLS = 11, EMO_ROWS = 11, EMO_LIST = ['\u23f0', '\u2601\ufe0f', '\u2614'
     function stopAll() {
       clearTimers(); stopTune();
       if (stopAct) { stopAct(); stopAct = null; }
-      night.className = 'dknight'; fxEl.innerHTML = ''; dollEl.className = 'dkdoll'; yaw = 0;
+      night.className = 'dknight'; fxEl.innerHTML = ''; dollEl.className = 'dkdoll';
       var f = area.querySelectorAll('.dkfood'); for (var i = 0; i < f.length; i++) { f[i].parentNode.removeChild(f[i]); }
     }
-    // henter modellen første gang spillet åpnes
-    function boot(cb) {
-      if (ready) { cb(); return; }
-      if (failed) { note(failed); return; }
-      note('Henter Sophie …');
-      function go() {
-        setTimeout(function () {
-          if (ready) { return; }
-          try { initGL(); parseModel(b64(window.__SOPHIE)); window.__SOPHIE = null; ready = true; }
-          catch (e) { failed = 'Denne enheten klarer ikke å vise Sophie.'; note(failed); dbg('sophie: ' + e); return; }
-          if (current === 'dukke') { cb(); }
-        }, 40);
-      }
-      if (window.__SOPHIE) { go(); return; }
-      var s = document.createElement('script');
-      s.src = 'sophie.js?v=12'; s.onload = go; s.onerror = function () { note('Fant ikke sophie.js'); };
-      document.getElementsByTagName('head')[0].appendChild(s);
-    }
-
     /* ----- musikk ----- */
     var NT = { c: 262, d: 294, e: 330, f: 349, g: 392, a: 440, b: 494, C: 523, D: 587, E: 659, F: 698, G: 784 };
     var TUNES = [
@@ -3738,8 +3610,11 @@ var EMO_COLS = 11, EMO_ROWS = 11, EMO_LIST = ['\u23f0', '\u2601\ufe0f', '\u2614'
     }
 
     /* ----- oppdrag: følelse -> hjelp -> aktivitet ----- */
-    var HEADG = ['Face', 'Eyes', 'Hair', 'Glasses', 'Body_VisibleParts', 'Base_TShirt'];
-    function miniFace(m, px) { var u = thumbs['face:' + m]; if (!u) { applyFace(m, null); u = snap('face:' + m, 0, 1.5, 0.3, HEADG); } return img(u, px, true); }
+    function miniFace(m, px) {
+      var q = FIG[S.antrekk];
+      return '<span style="display:block;width:' + px + 'px;height:' + px + 'px;border-radius:50%;overflow:hidden;background:#fff3e0">' +
+        '<svg viewBox="' + (48 + q.f[0]) + ' ' + (38 + q.f[1]) + ' 228 228" width="' + px + '" height="' + px + '" style="display:block"><image xlink:href="sophie/' + S.antrekk + '.png" x="0" y="0" width="' + q.w + '" height="' + q.h + '"/>' + faceSvgFor(S.antrekk, m, null) + '</svg></span>';
+    }
     function card() {
       var c = el('div', 'dkcard', '<span class="dkq">«' + M.sc[1] + '»</span>');
       onTap(c, function () { say(M.sc[1]); });
@@ -3856,7 +3731,7 @@ var EMO_COLS = 11, EMO_ROWS = 11, EMO_LIST = ['\u23f0', '\u2601\ufe0f', '\u2614'
         if (phase === 'in') {
           v = down ? Math.min(1, v + dt / T) : Math.max(0, v - dt / 1.2);
           if (v >= 1) {
-            if (!breaths) { fin = true; var hp = toPx(0, 1.85, 0); burstAt(stage, hp.x, hp.y + 40, '❤️'); sfx.good(); later(done, 900); return; }
+            if (!breaths) { fin = true; var hp = toPx(160, 0); burstAt(stage, hp.x, hp.y + 40, '❤️'); sfx.good(); later(done, 900); return; }
             phase = 'out'; tone(660, 0.3, 'sine', 0, 0.12); label(DK_SAY.ut);
           }
         } else if (!down) {
@@ -3897,7 +3772,7 @@ var EMO_COLS = 11, EMO_ROWS = 11, EMO_LIST = ['\u23f0', '\u2601\ufe0f', '\u2614'
     };
     ACT.mat = function (bx, done) {
       var foods = ['🍎', '🍌', '🍓', '🍐', '🍇', '🍉'], eaten = 0, fs = Math.max(70, Math.min(120, Math.floor(Math.min((pw - 40) / 3, (H - 240) / 2)) - 20)), i;
-      function near(it) { var m = toPx(0, 1.405, 0.17); return Math.abs(it.x + fs / 2 - m.x) < fs * 1.1 && Math.abs(it.y + fs / 2 - m.y) < fs * 1.1; }
+      function near(it) { var q = FIG[S.antrekk], m = toPx(162 + q.f[0], 199 + q.f[1]); return Math.abs(it.x + fs / 2 - m.x) < fs * 1.1 && Math.abs(it.y + fs / 2 - m.y) < fs * 1.1; }
       for (i = 0; i < foods.length; i++) {
         (function (e, idx) {
           var d = el('div', 'dkfood', e); d.style.fontSize = fs + 'px'; d.style.width = d.style.height = fs + 'px'; d.style.lineHeight = fs + 'px';
@@ -3945,7 +3820,7 @@ var EMO_COLS = 11, EMO_ROWS = 11, EMO_LIST = ['\u23f0', '\u2601\ufe0f', '\u2614'
       onTap(moon, function () {
         if (asleep || rested) { return; }
         asleep = true; bounce(moon); night.className = 'dknight on'; face({ eyes: 'closed', mouth: 'chew' }); say(DK_SAY.natt); playTune(LULL);
-        (function zz() { if (!asleep) { return; } var p = toPx(0.16, 1.82, 0), z = el('div', 'dkzz', 'Z'); place(z, p.x, p.y); fxEl.appendChild(z); later(function () { if (z.parentNode) { z.parentNode.removeChild(z); } }, 2400); later(zz, 1100); })();
+        (function zz() { if (!asleep) { return; } var p = toPx(230, 30), z = el('div', 'dkzz', 'Z'); place(z, p.x, p.y); fxEl.appendChild(z); later(function () { if (z.parentNode) { z.parentNode.removeChild(z); } }, 2400); later(zz, 1100); })();
         stopAct = loop(function (dt) {
           if (!asleep) { return; }
           t += dt; fill2.style.width = Math.min(100, t / 7 * 100) + '%';
@@ -3958,13 +3833,13 @@ var EMO_COLS = 11, EMO_ROWS = 11, EMO_LIST = ['\u23f0', '\u2601\ufe0f', '\u2614'
       }, true);
     };
     ACT.bad = function (bx, done) {
-      dirt = [{ x: -0.13, y: 1.43, z: 0.15 }, { x: 0.12, y: 1.36, z: 0.14 }, { x: 0.05, y: 1.02, z: 0.12 }, { x: -0.27, y: 0.95, z: 0.04 }, { x: 0.29, y: 0.72, z: 0.03 }, { x: -0.09, y: 0.46, z: 0.08 }];
+      dirt = [{ x: 108, y: 188 }, { x: 196, y: 92 }, { x: 165, y: 330 }, { x: 62, y: 392 }, { x: 270, y: 452 }, { x: 118, y: 575 }];
       for (var i = 0; i < dirt.length; i++) { dirt[i].o = 0.9; }
       scene = 'bad'; render();
       var size = Math.max(110, Math.min(180, Math.floor((pw - 70) / 2)));
       var soapI = svg(R(14, 34, 52, 34, '#ff9ecb', 14, '#e06aa6') + CI(30, 24, 9, '#fff', '#bfe3ff') + CI(50, 16, 6, '#fff', '#bfe3ff') + CI(62, 28, 5, '#fff', '#bfe3ff'), [0, 0, 80, 80], size * 0.7, size * 0.7);
       var showI = svg(P('M22 14 L58 14 L68 36 L12 36 Z', '#9fb4c7') + LN('M22 46 L18 62', '#4db8e8', 4) + LN('M40 46 L40 66', '#4db8e8', 4) + LN('M58 46 L62 62', '#4db8e8', 4), [0, 0, 80, 80], size * 0.7, size * 0.7);
-      var tSoap = bigTile(bx, soapI, size), tShow = bigTile(bx, showI, size), tool = 'sape', bubs = [], last = 0, fin = false, told = false, reach = dw * 0.11;
+      var tSoap = bigTile(bx, soapI, size), tShow = bigTile(bx, showI, size), tool = 'sape', bubs = [], last = 0, fin = false, told = false, reach = iw * 0.2;
       function pick() { tSoap.className = 'dktile' + (tool === 'sape' ? ' on' : ''); tShow.className = 'dktile' + (tool === 'dusj' ? ' on' : ''); }
       pick();
       onTap(tSoap, function () { sfx.tap(); tool = 'sape'; pick(); }, true);
@@ -3975,7 +3850,7 @@ var EMO_COLS = 11, EMO_ROWS = 11, EMO_LIST = ['\u23f0', '\u2601\ufe0f', '\u2614'
         last = now();
         var k, ch = false, b, p;
         if (tool === 'sape') {
-          for (k = 0; k < dirt.length; k++) { p = toPx(dirt[k].x, dirt[k].y, dirt[k].z); if (dirt[k].o > 0.02 && Math.abs(p.x - x) < reach && Math.abs(p.y - y) < reach) { dirt[k].o -= 0.16; ch = true; } }
+          for (k = 0; k < dirt.length; k++) { p = toPx(dirt[k].x, dirt[k].y); if (dirt[k].o > 0.02 && Math.abs(p.x - x) < reach && Math.abs(p.y - y) < reach) { dirt[k].o -= 0.16; ch = true; } }
           if (bubs.length < 46) {
             b = el('div', 'dkbub', ''); var s = 22 + rnd(26); b.style.width = b.style.height = s + 'px'; place(b, x - s / 2 + rnd(30) - 15, y - s / 2 + rnd(30) - 15);
             fxEl.appendChild(b); bubs.push({ el: b, x: x, y: y }); tone(700 + rnd(500), 0.05, 'sine', 0, 0.05);
@@ -3987,7 +3862,7 @@ var EMO_COLS = 11, EMO_ROWS = 11, EMO_LIST = ['\u23f0', '\u2601\ufe0f', '\u2614'
           later(function () { if (d.parentNode) { d.parentNode.removeChild(d); } }, 520);
           for (k = bubs.length - 1; k >= 0; k--) { if (Math.abs(bubs[k].x - x) < 60 && Math.abs(bubs[k].y - y) < 80) { fxEl.removeChild(bubs[k].el); bubs.splice(k, 1); } }
           tone(1200 + rnd(600), 0.04, 'sine', 0, 0.03);
-          if (clean() && bubs.length === 0) { fin = true; mood = 'glad'; face(null); var sp = toPx(0, 1.3, 0); burstAt(stage, sp.x, sp.y, '✨'); later(done, 1300); }
+          if (clean() && bubs.length === 0) { fin = true; mood = 'glad'; face(null); var sp = toPx(160, 260); burstAt(stage, sp.x, sp.y, '✨'); later(done, 1300); }
         }
       };
     };
@@ -4000,7 +3875,7 @@ var EMO_COLS = 11, EMO_ROWS = 11, EMO_LIST = ['\u23f0', '\u2601\ufe0f', '\u2614'
           onTap(tl, function () {
             if (fin) { return; }
             cur = k; for (var j = 0; j < 4; j++) { tiles[j].className = 'dktile' + (j === k ? ' on' : ''); }
-            yaw = 0; dollEl.className = k === 2 ? 'dkdoll' : 'dkdoll dka' + k; playTune(TUNES[k]); mood = 'glad'; face({ eyes: 'happy', mouth: 'open' });
+            dollEl.className = 'dkdoll dka' + k; playTune(TUNES[k]); mood = 'glad'; face({ eyes: 'happy', mouth: 'open' });
           }, true);
         })(i);
       }
@@ -4008,65 +3883,40 @@ var EMO_COLS = 11, EMO_ROWS = 11, EMO_LIST = ['\u23f0', '\u2601\ufe0f', '\u2614'
       stopAct = loop(function (dt) {
         if (cur < 0 || fin) { return; }
         t += dt; beat += dt; f2.style.width = Math.min(100, t / 8 * 100) + '%';
-        if (cur === 2) { yaw += dt * 3.6; draw(); }   // snurrer rundt i 3D
         if (beat > 0.7) { beat = 0; burstAt(stage, 30 + rnd(Math.max(40, sw - 60)), 40 + rnd(Math.round(H * 0.5)), ['⭐', '✨', '🎵'][rnd(3)]); }
-        if (t >= 8) { fin = true; stopTune(); dollEl.className = 'dkdoll'; yaw = 0; face(null); later(done, 500); }
+        if (t >= 8) { fin = true; stopTune(); dollEl.className = 'dkdoll'; face(null); later(done, 500); }
       });
     };
-    // fingeren på scenen: vaske i vaske-aktiviteten, snu Sophie rundt i klesskapet
-    var dragX = 0, dragMoved = 0;
+    // fingeren på scenen: vaske i vaske-aktiviteten, og et trykk på Sophie i klesskapet
     pointer(stage, function (x, y, ph) {
       if (scene === 'bad') { if (ph !== 'end' && ACT.bad.rub) { ACT.bad.rub(x, y); } return; }
-      if (mode !== 'skap' || !ready) { return; }
-      if (ph === 'start') { dragX = x; dragMoved = 0; return; }
-      if (ph === 'move') { dragMoved += Math.abs(x - dragX); yaw += (x - dragX) * 0.012; dragX = x; render(); return; }
-      if (dragMoved < 8) { var p = toPx(0, 1.85, 0); if (Math.abs(x - p.x) < dw * 0.3) { yaw = 0; render(); bounce(dollEl, 'dkgig'); sfx.good(); say(DK_SAY.fin); burstAt(stage, p.x, p.y + 30, '✨'); } }
+      if (mode !== 'skap' || !ready || ph !== 'end') { return; }
+      var p = toPx(160, 0);
+      if (Math.abs(x - p.x) < iw * 0.5 && y > p.y) { bounce(dollEl, 'dkgig'); sfx.good(); say(DK_SAY.fin); burstAt(stage, p.x, p.y + 30, '✨'); }
     });
 
-    /* ----- klesskapet: farger på klærne Sophie har, jakke av og på, og steder ----- */
-    var TABS = ['jakke', 'topp', 'bukse', 'sko', 'sted'];
-    function gcam(g) {
-      var gr = GARM[g].groups, b = [9, 9, -9, -9], i, q;
-      for (i = 0; i < gr.length; i++) { q = bbox[gr[i]]; if (q) { b[0] = Math.min(b[0], q[0]); b[1] = Math.min(b[1], q[1]); b[2] = Math.max(b[2], q[2]); b[3] = Math.max(b[3], q[3]); } }
-      return { cx: (b[0] + b[2]) / 2, cy: (b[1] + b[3]) / 2, hw: Math.max(b[2] - b[0], b[3] - b[1]) / 2 * 1.12 };
-    }
+    /* ----- klesskapet: de fire antrekkene og stedene ----- */
+    var TABS = ['antrekk', 'sted'];
     function thumbOf(key, px) {
-      var p = key.split(':'), g = p[0], c, o = {};
+      var p = key.split(':'), g = p[0];
       if (g === 'sted') { return svg(bgInner(p[1]), [0, 0, 400, 600], px, px, 'xMidYMid slice'); }
       if (g === 'venn') { return uhead(p[1], px); }
       if (UOPT[g]) { return svg(udeco(g, p[1]), [0, 0, 100, 100], px, px); }
-      c = gcam(g); o[g] = (p[1] === 'orig' || p[1] === 'av') ? null : p[1];
-      var u = snap('g:' + g + ':' + (o[g] || 'orig'), c.cx, c.cy, c.hw, GARM[g].groups, o);
-      if (p[1] === 'av') { return '<div style="opacity:.3">' + img(u, px) + '</div><div class="dklock" style="bottom:auto;top:30%;font-size:' + Math.round(px * 0.4) + 'px">✖️</div>'; }
-      return img(u, px);
+      return '<span style="display:block;width:' + px + 'px;height:' + px + 'px;background:url(sophie/' + p[1] + '.png) no-repeat 50% 50%;background-size:contain;-webkit-background-size:contain"></span>';
     }
     function tabList(t) {
-      var out = [], i;
-      if (t === 'sted') { for (i = 0; i < BGS.length; i++) { out.push('sted:' + BGS[i]); } return out; }
-      out.push(t + ':orig');
-      if (t === 'jakke') { out.push('jakke:av'); }
-      for (i = 0; i < COLS.length; i++) { out.push(t + ':' + COLS[i]); }
+      var out = [], i, l = t === 'sted' ? BGS : FKEYS;
+      for (i = 0; i < l.length; i++) { out.push(t + ':' + l[i]); }
       return out;
     }
-    function isOn(key) {
-      var p = key.split(':'), g = p[0];
-      if (g === 'sted') { return S.bg === p[1]; }
-      if (g === 'jakke' && !S.jakke) { return p[1] === 'av'; }
-      return (S.col[g] || 'orig') === p[1];
-    }
-    function wear(key) {
-      var p = key.split(':'), g = p[0];
-      if (g === 'sted') { S.bg = p[1]; }
-      else if (p[1] === 'av') { S.jakke = false; }
-      else { if (g === 'jakke') { S.jakke = true; } S.col[g] = p[1] === 'orig' ? null : p[1]; }
-      save();
-    }
+    function isOn(key) { var p = key.split(':'); return (p[0] === 'sted' ? S.bg : S.antrekk) === p[1]; }
+    function wear(key) { var p = key.split(':'); if (p[0] === 'sted') { S.bg = p[1]; } else { S.antrekk = p[1]; } save(); }
     function ward() {
       showPanel(pWard); pWard.innerHTML = '';
-      var tw = Math.min(110, Math.floor((H - 8) / TABS.length)), i;
+      var tw = Math.min(120, Math.floor((H - 8) / 4)), i;
       for (i = 0; i < TABS.length; i++) {
         (function (t, idx) {
-          var b = el('div', 'dktab' + (t === tab ? ' on' : ''), thumbOf(t === 'sted' ? 'sted:' + S.bg : t + ':' + (S.col[t] || 'orig'), tw - 22));
+          var b = el('div', 'dktab' + (t === tab ? ' on' : ''), thumbOf(t === 'sted' ? 'sted:' + S.bg : 'antrekk:' + S.antrekk, tw - 22));
           b.style.width = b.style.height = (tw - 10) + 'px'; b.style.left = '6px'; b.style.top = (4 + idx * tw) + 'px';
           pWard.appendChild(b);
           onTap(b, function () { sfx.tap(); tab = t; ward(); }, true);
@@ -4074,7 +3924,7 @@ var EMO_COLS = 11, EMO_ROWS = 11, EMO_LIST = ['\u23f0', '\u2601\ufe0f', '\u2614'
       }
       var list = tabList(tab), gx = tw + 8, gw = pw - gx - 8, gh = H - 8, n = list.length, best = 0, cols = 1, c, rows, s;
       for (c = 1; c <= 4; c++) { rows = Math.ceil(n / c); s = Math.floor(Math.min(gw / c, gh / rows)); if (s > best) { best = s; cols = c; } }
-      best = Math.min(best, 190); rows = Math.ceil(n / cols);
+      best = Math.min(best, 250); rows = Math.ceil(n / cols);
       var x0 = gx + (gw - cols * best) / 2, y0 = 4 + (gh - rows * best) / 2;
       for (i = 0; i < n; i++) {
         (function (key, idx) {
@@ -4092,11 +3942,11 @@ var EMO_COLS = 11, EMO_ROWS = 11, EMO_LIST = ['\u23f0', '\u2601\ufe0f', '\u2614'
     }
     onTap(btnRnd, function () {
       sfx.pop(); bounce(btnRnd);
-      for (var k = 0; k < GKEYS.length; k++) { var l = tabList(GKEYS[k]), o = [], i; for (i = 0; i < l.length; i++) { if (open(l[i]) && l[i] !== 'jakke:av') { o.push(l[i]); } } wear(o[rnd(o.length)]); }
-      S.jakke = rnd(4) > 0; save(); bounce(dollEl, 'dkgig'); ward();
+      for (var k = 0; k < TABS.length; k++) { var l = tabList(TABS[k]), o = [], i; for (i = 0; i < l.length; i++) { if (open(l[i]) && !isOn(l[i])) { o.push(l[i]); } } if (o.length) { wear(o[rnd(o.length)]); } }
+      bounce(dollEl, 'dkgig'); ward();
     }, true);
-    // tilbake til Sophie slik hun er laget
-    onTap(btnClr, function () { sfx.soft(); bounce(btnClr); S.jakke = true; S.col = { jakke: null, topp: null, bukse: null, sko: null }; yaw = 0; save(); ward(); }, true);
+    // tilbake til hverdagsklærne hjemme på rommet
+    onTap(btnClr, function () { sfx.soft(); bounce(btnClr); S.antrekk = 'hverdag'; S.bg = 'rom'; save(); ward(); }, true);
 
     /* ----- vennene: enhjørningene Lumi og Tindra (bildene ligger i mappen enhjorning) ----- */
     var UIMG = { lumi: [365, 380], tindra: [372, 365] };
@@ -4209,8 +4059,8 @@ var EMO_COLS = 11, EMO_ROWS = 11, EMO_LIST = ['\u23f0', '\u2601\ufe0f', '\u2614'
         blink();
       }, 3200 + rnd(2000));
     }
-    window.addEventListener('resize', function () { if (current === 'dukke') { layout(); thumbs = {}; render(); if (mode === 'skap' && ready) { ward(); } if (mode === 'venn' && ready) { uni(); } } }, false);
-    starters.dukke = function () { layout(); hearts(); modes(); bgEl.setAttribute('data-bg', ''); boot(function () { startMission(); blink(); }); };
+    window.addEventListener('resize', function () { if (current === 'dukke') { layout(); render(); if (mode === 'skap' && ready) { ward(); } if (mode === 'venn' && ready) { uni(); } } }, false);
+    starters.dukke = function () { layout(); hearts(); modes(); bgEl.setAttribute('data-bg', ''); ready = true; startMission(); blink(); };
     stoppers.dukke = function () { stopAll(); clearTimeout(blinkT); };
   })();
 
